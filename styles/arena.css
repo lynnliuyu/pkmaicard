@@ -78,6 +78,55 @@
   min-width: 0;
 }
 
+/* Minimalist 2-Tier Segmented Pill Switcher */
+.tier-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.tier-btn {
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--felt-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tier-btn:hover:not(.active) {
+  color: var(--felt-ink);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tier-btn.active {
+  background: linear-gradient(180deg, rgba(242, 220, 155, 0.24) 0%, rgba(216, 180, 96, 0.16) 100%);
+  color: var(--gold-hi);
+  box-shadow: inset 0 0 0 1px rgba(242, 220, 155, 0.42), 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.tier-btn[data-tier="standard"].active {
+  background: linear-gradient(180deg, rgba(235, 134, 82, 0.28) 0%, rgba(184, 85, 42, 0.2) 100%);
+  color: #ffd9c4;
+  box-shadow: inset 0 0 0 1px rgba(240, 158, 114, 0.46), 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.duel-tier {
+  font-size: 10px;
+  color: var(--subtle);
+  font-weight: 500;
+}
+
 .model-chip {
   display: inline-flex;
   align-items: center;
@@ -1506,13 +1555,25 @@
   }
 
   .table-head {
-    padding: 0 10px;
+    padding: 0 8px;
     height: 44px;
-    gap: 6px;
+    gap: 5px;
   }
 
   .table-head-left {
-    gap: 7px;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .tier-switcher {
+    padding: 2px;
+    gap: 1px;
+  }
+
+  .tier-btn {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 10.5px;
   }
 
   .model-dex,
@@ -1532,14 +1593,18 @@
   }
 
   .round-chip {
-    font-size: 10.5px;
-    padding: 2px 7px;
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .table-head-right {
+    gap: 4px;
   }
 
   .tbtn {
     height: 26px;
-    padding: 0 9px;
-    font-size: 11px;
+    padding: 0 7px;
+    font-size: 10.5px;
   }
 
   .counter-strip {

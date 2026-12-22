@@ -1,6 +1,21 @@
 import { CONFIG } from "../config.js";
+import { getGameBySlug, getGameModels } from "./registry.js";
 
 const API_BASE = String(CONFIG.apiBaseUrl || "").replace(/\/+$/, "");
+
+function getFallbackModels() {
+  const game = getGameBySlug(CONFIG.defaultGame);
+  return getGameModels(game).map((m) => ({
+    id: m.id,
+    dex: m.dex,
+    codename: m.codename,
+    zhName: m.zhName,
+    tierLabel: m.tierLabel,
+    tagline: m.tagline,
+    badge: m.badge,
+    crest: m.crest,
+  }));
+}
 
 async function request(method, path, body, timeoutMs = 15000) {
   if (!API_BASE) {
@@ -36,8 +51,19 @@ export const api = {
   health() {
     return request("GET", "/health", undefined, 8000);
   },
-  newMatch() {
-    return request("POST", "/public/match/new", {});
+  async getModels() {
+    try {
+      const data = await request("GET", "/public/models", undefined, 6000);
+      if (data && Array.isArray(data.models) && data.models.length > 0) {
+        return data;
+      }
+      return { models: getFallbackModels(), fallback: true };
+    } catch {
+      return { models: getFallbackModels(), fallback: true };
+    }
+  },
+  newMatch(modelTier = "master") {
+    return request("POST", "/public/match/new", { model_tier: modelTier });
   },
   play(sessionId, cards, passTurn = false) {
     return request("POST", `/public/match/${encodeURIComponent(sessionId)}/play`, {

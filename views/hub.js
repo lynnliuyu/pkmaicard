@@ -1,8 +1,11 @@
 import { CONFIG } from "../config.js";
-import { GAMES, renderCrestSvg } from "../core/registry.js";
+import { GAMES, getGameModels, renderCrestSvg } from "../core/registry.js";
 
 export function mountHub(container) {
   const live = GAMES.find((g) => g.slug === "paodekuai") || GAMES[0];
+  const liveModels = getGameModels(live);
+  const masterModel = liveModels.find((m) => m.id === "master") || liveModels[liveModels.length - 1];
+  const standardModel = liveModels.find((m) => m.id === "standard") || liveModels[0];
   const upcoming = GAMES.filter((g) => g.slug !== live.slug);
 
   container.innerHTML = `
@@ -17,15 +20,16 @@ export function mountHub(container) {
 
       <article class="hub-hero-card">
         <div class="hub-hero-copy">
-          <span class="hub-live-pill">${live.statusLabel} · ${live.dexId} ${live.codename}</span>
-          <h2>${live.title} · ${live.cnName}</h2>
+          <span class="hub-live-pill">${live.statusLabel} · ${standardModel.dex} / ${masterModel.dex} 双档对手</span>
+          <h2>${live.title} · ${masterModel.zhName} / ${standardModel.zhName}</h2>
           <p class="hub-hero-sub">${live.summary}</p>
           <div class="hub-specs">
             <span class="hub-spec">${live.formatTag}</span>
             ${live.tags.map((t) => `<span class="hub-spec">${t}</span>`).join("")}
           </div>
-          <div>
-            <a class="cta-btn" href="${live.route}">进入对战台 →</a>
+          <div class="hub-cta-row">
+            <a class="cta-btn" href="${masterModel.route}">挑战 ${masterModel.zhName}（${masterModel.shortLabel || "旗舰"}）→</a>
+            <a class="cta-btn-secondary" href="${standardModel.route}">挑战 ${standardModel.zhName}（${standardModel.shortLabel || "标准"}）</a>
             <a class="cta-btn-ghost" href="#/rules">查看规则</a>
           </div>
         </div>

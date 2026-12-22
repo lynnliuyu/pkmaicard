@@ -8,31 +8,61 @@ import { CONFIG } from "../config.js";
  *   #/rules
  */
 export function parseRoute(hashStr = window.location.hash) {
-  const raw = String(hashStr || "").trim().replace(/^#\/?/, "");
-  if (!raw) {
-    return { view: "play", slug: CONFIG.defaultGame, raw: `#/play/${CONFIG.defaultGame}` };
+  const trimmed = String(hashStr || "").trim().replace(/^#\/?/, "");
+  if (!trimmed) {
+    return {
+      view: "play",
+      slug: CONFIG.defaultGame,
+      tier: null,
+      query: {},
+      raw: `#/play/${CONFIG.defaultGame}`,
+    };
   }
-  const parts = raw.split("/").filter(Boolean);
-  const head = parts[0].toLowerCase();
+  const [pathPart, queryPart = ""] = trimmed.split("?");
+  const params = new URLSearchParams(queryPart);
+  const query = Object.fromEntries(params.entries());
+  const tier = params.get("tier") ? params.get("tier").trim().toLowerCase() : null;
+  const parts = pathPart.split("/").filter(Boolean);
+  const head = (parts[0] || "").toLowerCase();
 
   if (head === "play") {
     const slug = (parts[1] || CONFIG.defaultGame).toLowerCase();
-    return { view: "play", slug, raw: `#/play/${slug}` };
+    const suffix = queryPart ? `?${queryPart}` : "";
+    return { view: "play", slug, tier, query, raw: `#/play/${slug}${suffix}` };
   }
   if (head === "hub" || head === "lobby") {
-    return { view: "hub", slug: null, raw: "#/hub" };
+    return { view: "hub", slug: null, tier: null, query, raw: "#/hub" };
   }
   if (head === "dex") {
-    return { view: "dex", slug: null, raw: "#/dex" };
+    return { view: "dex", slug: null, tier: null, query, raw: "#/dex" };
   }
   if (head === "rules") {
-    return { view: "rules", slug: (parts[1] || CONFIG.defaultGame).toLowerCase(), raw: "#/rules" };
+    return {
+      view: "rules",
+      slug: (parts[1] || CONFIG.defaultGame).toLowerCase(),
+      tier: null,
+      query,
+      raw: "#/rules",
+    };
   }
   // Legacy anchor compatibility
   if (head === "arena") {
-    return { view: "play", slug: CONFIG.defaultGame, raw: `#/play/${CONFIG.defaultGame}` };
+    const suffix = queryPart ? `?${queryPart}` : "";
+    return {
+      view: "play",
+      slug: CONFIG.defaultGame,
+      tier,
+      query,
+      raw: `#/play/${CONFIG.defaultGame}${suffix}`,
+    };
   }
-  return { view: "play", slug: CONFIG.defaultGame, raw: `#/play/${CONFIG.defaultGame}` };
+  return {
+    view: "play",
+    slug: CONFIG.defaultGame,
+    tier,
+    query,
+    raw: `#/play/${CONFIG.defaultGame}`,
+  };
 }
 
 export function navigate(hashPath) {

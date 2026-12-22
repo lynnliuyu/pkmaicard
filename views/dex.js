@@ -1,45 +1,62 @@
 import { CONFIG } from "../config.js";
-import { GAMES, renderCrestSvg } from "../core/registry.js";
+import { GAMES, getGameModels, renderCrestSvg } from "../core/registry.js";
 
 export function mountDex(container) {
+  const entries = GAMES.flatMap((g) =>
+    getGameModels(g).map((m) => ({
+      game: g,
+      model: m,
+      isLive: g.status === "live",
+    }))
+  );
+
   container.innerHTML = `
     <div class="page-shell">
       <section class="page-hero">
         <span class="kicker">MODEL DEX</span>
         <h1>模型图鉴</h1>
         <p>
-          每一款玩法与风格的在线博弈对手，都以独立编号与代号归档收录，持续开放给玩家实战切磋。
+          每一款玩法与档位的在线博弈对手，都以独立编号与代号归档收录，持续开放给玩家实战切磋。
         </p>
       </section>
 
       <div class="dex-grid">
-        ${GAMES.map((g) => {
-          const isLive = g.status === "live";
-          return `
-            <article class="dex-card${isLive ? " is-live" : ""}">
-              <div class="dex-crest" style="background:${g.accentSoft};">
-                ${renderCrestSvg(g.crestType, g.accent, 38)}
-              </div>
-              <div class="dex-body">
-                <div class="dex-meta-row">
-                  <span class="dex-code">${g.dexId}</span>
-                  <span class="status-pill${isLive ? " live" : ""}">${g.statusLabel}</span>
+        ${entries
+          .map(({ game: g, model: m, isLive }) => {
+            const crest = m.crest || g.crestType;
+            const accent = m.accent || g.accent;
+            const accentSoft = m.accentSoft || g.accentSoft;
+            const href = m.route || g.route;
+            const desc = m.tagline || g.dexSummary || g.summary;
+            return `
+              <article class="dex-card${isLive ? " is-live" : ""}">
+                <div class="dex-crest" style="background:${accentSoft};">
+                  ${renderCrestSvg(crest, accent, 38)}
                 </div>
-                <h2>${g.codename}</h2>
-                <p class="dex-subtitle">${g.cnName} · ${g.title}（${g.subtitle}）</p>
-                <p class="dex-desc">${g.dexSummary}</p>
-                <div class="dex-tags">
-                  ${g.tags.map((t) => `<span class="dex-tag">${t}</span>`).join("")}
+                <div class="dex-body">
+                  <div class="dex-meta-row">
+                    <span class="dex-code">${m.dex}</span>
+                    <div class="dex-pills">
+                      ${m.badge ? `<span class="tier-pill${m.id === "master" ? " master" : " standard"}">${m.badge}</span>` : ""}
+                      <span class="status-pill${isLive ? " live" : ""}">${g.statusLabel}</span>
+                    </div>
+                  </div>
+                  <h2>${m.codename}</h2>
+                  <p class="dex-subtitle">${m.zhName}${m.tierLabel ? ` · ${m.tierLabel}` : ""} · ${g.title}（${g.subtitle}）</p>
+                  <p class="dex-desc">${desc}</p>
+                  <div class="dex-tags">
+                    ${g.tags.map((t) => `<span class="dex-tag">${t}</span>`).join("")}
+                  </div>
+                  ${
+                    isLive
+                      ? `<a class="dex-action" href="${href}" style="color:${accent};">立即挑战 →</a>`
+                      : `<span class="dex-action" style="color:var(--subtle);cursor:default;">筹备中 · 敬请期待</span>`
+                  }
                 </div>
-                ${
-                  isLive
-                    ? `<a class="dex-action" href="${g.route}">立即前往对战台 →</a>`
-                    : `<span class="dex-action" style="color:var(--subtle);cursor:default;">筹备中 · 敬请期待</span>`
-                }
-              </div>
-            </article>
-          `;
-        }).join("")}
+              </article>
+            `;
+          })
+          .join("")}
       </div>
 
       <section class="contact-banner">

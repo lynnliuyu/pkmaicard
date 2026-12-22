@@ -1,5 +1,5 @@
 import { api } from "../../core/api.js";
-import { getGameBySlug } from "../../core/registry.js";
+import { getGameBySlug, getGameModels, getModelByTier } from "../../core/registry.js";
 import { sound } from "../../core/sound.js";
 import {
   DECK_COUNTS,
@@ -152,10 +152,15 @@ function buildSparklineSvg(roundResults, totalRounds = 18) {
   `;
 }
 
-export function mountPaodekuai(container, { showToast }) {
+export function mountPaodekuai(container, { showToast, initialTier = null, onModelChange = null } = {}) {
   const gameMeta = getGameBySlug("paodekuai");
-  const codename = gameMeta?.codename || "Charizard";
-  const dexId = gameMeta?.dexId || "#006";
+  const models = getGameModels(gameMeta);
+  let activeModel = getModelByTier(gameMeta, initialTier);
+  let matchReqSeq = 0;
+
+  const getOppName = () => activeModel?.codename || "Charizard";
+  const getOppZh = () => activeModel?.zhName || "喷火龙";
+  const getOppShortTier = () => activeModel?.shortLabel || "旗舰";
 
   container.innerHTML = `
     <section class="arena-view" aria-label="跑得快在线对战台">
@@ -164,16 +169,27 @@ export function mountPaodekuai(container, { showToast }) {
         <div class="tabletop">
           <div class="table-head">
             <div class="table-head-left">
-              <div class="model-chip">
-                <span class="status-dot" id="pdkConnDot"></span>
-                <span class="model-dex">${esc(dexId)}</span>
-                <strong>${esc(codename)}<span class="model-cn"> · 喷火龙</span></strong>
+              <span class="status-dot" id="pdkConnDot" aria-hidden="true"></span>
+              <div class="tier-switcher" id="pdkTierSwitcher" role="tablist" aria-label="选择对手模型档位">
+                ${models
+                  .map((m) => {
+                    const isActive = m.id === activeModel?.id;
+                    return `<button
+                      type="button"
+                      class="tier-btn${isActive ? " active" : ""}"
+                      data-tier="${esc(m.id)}"
+                      role="tab"
+                      aria-selected="${isActive}"
+                      title="${esc(`${m.dex} ${m.codename} · ${m.zhName}（${m.tierLabel}）`)}"
+                    >${esc(m.zhName)} · ${esc(m.shortLabel || m.tierLabel)}</button>`;
+                  })
+                  .join("")}
               </div>
               <div class="round-chip tabular" id="pdkRoundChip">第 — / 18 局</div>
               <div class="round-dots" id="pdkRoundDots" aria-label="18 局进度"></div>
             </div>
             <div class="table-head-right">
-              <button class="tbtn" id="pdkToggleCounter" type="button" aria-pressed="true">记牌器</button>
+              <button class="tbtn" id="pdkToggleCounter" type="button" aria-pressed="true"><span class="tbtn-full">记牌器</span><span class="tbtn-short">记牌</span></button>
               <button class="tbtn" id="pdkNewMatch" type="button"><span class="tbtn-full">新开一场</span><span class="tbtn-short">新开</span></button>
             </div>
           </div>
@@ -184,7 +200,7 @@ export function mountPaodekuai(container, { showToast }) {
             <!-- Opponent Seat -->
             <div class="seat-opp">
               <div class="seat-meta">
-                <span class="seat-pill" id="pdkOppBadge">${esc(codename)}</span>
+                <span class="seat-pill" id="pdkOppBadge">${esc(getOppName())}</span>
                 <span class="lead-pill hidden" id="pdkOppLead">先手</span>
                 <span class="count-pill" id="pdkOppCount">剩余 — 张</span>
                 <span class="alert-pill hidden" id="pdkSingletonAlert">报单 · 必出最大单</span>
@@ -201,7 +217,7 @@ export function mountPaodekuai(container, { showToast }) {
 
               <div class="play-lane" id="pdkAiLane">
                 <div class="lane-side">
-                  <div class="lane-name"><span class="ldot"></span>${esc(codename)} 出牌</div>
+                  <div class="lane-name" id="pdkAiLaneName"><span class="ldot"></span>${esc(getOppName())} 出牌</div>
                   <div class="lane-badge-wrap" id="pdkAiLaneBadges"></div>
                 </div>
                 <div class="lane-content" id="pdkAiLaneContent">
@@ -255,7 +271,7 @@ export function mountPaodekuai(container, { showToast }) {
                 <div class="settlement-scores" id="pdkSettleScores"></div>
 
                 <div class="reveal-block">
-                  <div class="reveal-label" id="pdkRevealAiLabel">${esc(codename)} 剩余手牌</div>
+                  <div class="reveal-label" id="pdkRevealAiLabel">${esc(getOppName())} 剩余手牌</div>
                   <div class="reveal-cards" id="pdkRevealAiCards"></div>
                 </div>
 
@@ -293,7 +309,7 @@ export function mountPaodekuai(container, { showToast }) {
               </div>
               <div class="duel-vs">VS</div>
               <div class="duel-side">
-                <span class="duel-label">${esc(codename)}</span>
+                <span class="duel-label" id="pdkDuelAiLabel">${esc(getOppName())}<span class="duel-tier"> · ${esc(getOppShortTier())}</span></span>
                 <strong class="duel-val" id="pdkScoreAi">0</strong>
               </div>
             </div>
@@ -350,7 +366,7 @@ export function mountPaodekuai(container, { showToast }) {
         <div class="replay-stage">
           <div class="replay-hand-row">
             <div class="replay-hand-label">
-              <span>${esc(codename)} 手牌</span>
+              <span id="pdkReplayAiLabel">${esc(getOppName())} 手牌</span>
               <span class="tabular" id="pdkReplayAiCount">— 张</span>
             </div>
             <div class="replay-cards" id="pdkReplayAiHand"></div>
@@ -429,6 +445,31 @@ export function mountPaodekuai(container, { showToast }) {
     isDragging = false;
   }
   window.addEventListener("pointerup", onGlobalPointerUp);
+
+  function syncOpponentLabels() {
+    const opp = getOppName();
+    const oppTier = getOppShortTier();
+    const badge = $("pdkOppBadge");
+    if (badge) badge.textContent = opp;
+    const laneName = $("pdkAiLaneName");
+    if (laneName) laneName.innerHTML = `<span class="ldot"></span>${esc(opp)} 出牌`;
+    const duelLabel = $("pdkDuelAiLabel");
+    if (duelLabel) duelLabel.innerHTML = `${esc(opp)}<span class="duel-tier"> · ${esc(oppTier)}</span>`;
+    const revealLabel = $("pdkRevealAiLabel");
+    if (revealLabel) {
+      const remLen = Array.isArray(state?.ai_cards) ? state.ai_cards.length : null;
+      revealLabel.textContent =
+        remLen !== null ? `${opp} 剩余手牌（${remLen} 张）` : `${opp} 剩余手牌`;
+    }
+    const replayLabel = $("pdkReplayAiLabel");
+    if (replayLabel) replayLabel.textContent = `${opp} 手牌`;
+
+    container.querySelectorAll("#pdkTierSwitcher [data-tier]").forEach((btn) => {
+      const isActive = btn.dataset.tier === activeModel?.id;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    });
+  }
 
   function setConnDot(status) {
     const dot = $("pdkConnDot");
@@ -526,14 +567,14 @@ export function mountPaodekuai(container, { showToast }) {
     }
     if (isBusy) {
       bar.className = "validator-pill";
-      bar.textContent = `${codename} 思考中…`;
+      bar.textContent = `${getOppName()} 思考中…`;
       currentSelection = { valid: false, label: "", reason: "", move: null };
       updateButtons();
       return;
     }
     if (state.current_player !== 0) {
       bar.className = "validator-pill";
-      bar.textContent = `${codename} 思考中…`;
+      bar.textContent = `${getOppName()} 思考中…`;
       currentSelection = { valid: false, label: "", reason: "", move: null };
       updateButtons();
       return;
@@ -664,7 +705,7 @@ export function mountPaodekuai(container, { showToast }) {
     if (entry.thinking) {
       contentEl.innerHTML = `
         <div class="thinking-pill">
-          <span>${esc(codename)} 思考中</span>
+          <span>${esc(getOppName())} 思考中</span>
           <span class="tdots" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
       `;
@@ -675,7 +716,7 @@ export function mountPaodekuai(container, { showToast }) {
       badgesEl.innerHTML = `<span class="tbadge pass">要不起</span>`;
       const settleText =
         entry.bombSettledTo !== null && entry.bombSettledTo !== undefined
-          ? `要不起 · 💣 ${entry.bombSettledTo === 0 ? "我方" : codename} +10`
+          ? `要不起 · 💣 ${entry.bombSettledTo === 0 ? "我方" : getOppName()} +10`
           : "要不起";
       contentEl.innerHTML = `<div class="lane-pass-stamp${entry.bombSettledTo !== null && entry.bombSettledTo !== undefined ? " bomb-settle" : ""}">${esc(settleText)}</div>`;
       return;
@@ -698,10 +739,10 @@ export function mountPaodekuai(container, { showToast }) {
     if (!state) return;
     const ts = $("pdkTurnStatus");
     if (state.done) {
-      ts.textContent = state.winner === 0 ? "本局结束 · 我方获胜" : `本局结束 · ${codename} 获胜`;
+      ts.textContent = state.winner === 0 ? "本局结束 · 我方获胜" : `本局结束 · ${getOppName()} 获胜`;
       ts.className = "turn-pill";
     } else if (isBusy || state.current_player !== 0) {
-      ts.textContent = `${codename} 思考中…`;
+      ts.textContent = `${getOppName()} 思考中…`;
       ts.className = "turn-pill";
     } else if (state.last_move) {
       ts.textContent = "轮到你压牌（有牌必管）";
@@ -713,7 +754,7 @@ export function mountPaodekuai(container, { showToast }) {
 
     const bp = $("pdkBombPending");
     if (!state.done && state.trick_bomb_player !== null && state.trick_bomb_player !== undefined) {
-      const who = state.trick_bomb_player === 0 ? "我方" : codename;
+      const who = state.trick_bomb_player === 0 ? "我方" : getOppName();
       bp.textContent = `💣 炸弹 +10 待结算（${who}）`;
       bp.classList.remove("hidden");
     } else {
@@ -902,7 +943,7 @@ export function mountPaodekuai(container, { showToast }) {
               <div class="rrow-left">
                 <div class="rrow-title">
                   第 ${r.round} 局
-                  <span class="rrow-first">${r.first_player === 0 ? "我先" : `${esc(codename)}先`}</span>
+                  <span class="rrow-first">${r.first_player === 0 ? "我先" : `${esc(getOppName())}先`}</span>
                 </div>
                 <div class="rrow-tags">${tags.join("")}</div>
               </div>
@@ -931,11 +972,11 @@ export function mountPaodekuai(container, { showToast }) {
         .reverse()
         .map((h) => {
           const whoCls = h.player === 0 ? "human" : "ai";
-          const who = h.player === 0 ? "我方" : codename;
+          const who = h.player === 0 ? "我方" : getOppName();
           const rem = (h.hand_sizes_after || [0, 0])[h.player];
           const bNote =
             h.bomb_settled_to !== null && h.bomb_settled_to !== undefined
-              ? ` · 💣 ${h.bomb_settled_to === 0 ? "我方" : codename} +10`
+              ? ` · 💣 ${h.bomb_settled_to === 0 ? "我方" : getOppName()} +10`
               : "";
           return `
             <div class="mrow ${whoCls}">
@@ -1006,7 +1047,7 @@ export function mountPaodekuai(container, { showToast }) {
     `;
 
     const aiRem = (state.ai_cards || []).map((x, i) => normalizeCard(x, i));
-    $("pdkRevealAiLabel").textContent = `${codename} 剩余手牌（${aiRem.length} 张）`;
+    $("pdkRevealAiLabel").textContent = `${getOppName()} 剩余手牌（${aiRem.length} 张）`;
     const aiRow = $("pdkRevealAiCards");
     aiRow.innerHTML = "";
     if (aiRem.length === 0) {
@@ -1194,27 +1235,55 @@ export function mountPaodekuai(container, { showToast }) {
     updateValidatorLocal();
   }
 
-  async function startNewMatch() {
-    if (isBusy) return;
+  async function startNewMatch(overrideTier = null, { announceSwitch = false } = {}) {
+    if (overrideTier) {
+      activeModel = getModelByTier(gameMeta, overrideTier);
+    }
+    const reqId = ++matchReqSeq;
+    const targetTier = activeModel?.id || "master";
+    syncOpponentLabels();
+    if (typeof onModelChange === "function") onModelChange(activeModel);
+
     isBusy = true;
     localRoundSteps.clear();
     roundSnapshots.clear();
     laneState = { ai: null, human: null };
+    selectedIds.clear();
+    overlayDismissed = false;
+    $("pdkSettlement")?.classList.add("hidden");
+    $("pdkBtnReopenSettle")?.classList.add("hidden");
     updateButtons();
-    $("pdkTurnStatus").textContent = "正在洗牌开局…";
+    $("pdkTurnStatus").textContent = `正在连接 ${getOppZh()}（${getOppShortTier()}）…`;
     try {
-      const data = await api.newMatch();
-      if (destroyed) return;
+      const data = await api.newMatch(targetTier);
+      if (destroyed || reqId !== matchReqSeq) return;
       isBusy = false;
       applyState(data);
+      if (announceSwitch) {
+        showToast(`已切换对手：${activeModel.dex} ${getOppName()} · ${getOppZh()}（${activeModel.tierLabel}）`, false, 2000);
+      }
     } catch (err) {
-      if (destroyed) return;
+      if (destroyed || reqId !== matchReqSeq) return;
       isBusy = false;
       setConnDot("offline");
       $("pdkTurnStatus").textContent = "暂时无法连接对手";
       showToast(err.message || "开局失败，请稍后重试", true);
       updateValidatorLocal();
     }
+  }
+
+  function switchModelTier(tierId) {
+    const nextModel = getModelByTier(gameMeta, tierId);
+    if (!nextModel || nextModel.id === activeModel?.id) return;
+    if (replayOpen) closeReplay();
+    activeModel = nextModel;
+    const nextHash = `#/play/paodekuai?tier=${encodeURIComponent(activeModel.id)}`;
+    if (window.location.hash !== nextHash) {
+      history.replaceState(null, "", nextHash);
+    }
+    syncOpponentLabels();
+    if (typeof onModelChange === "function") onModelChange(activeModel);
+    startNewMatch(activeModel.id, { announceSwitch: true });
   }
 
   /**
@@ -1288,10 +1357,11 @@ export function mountPaodekuai(container, { showToast }) {
     renderOpponent();
     updateValidatorLocal();
 
+    const reqId = matchReqSeq;
     // 2. Submit single move request
     try {
       const next = await api.play(prevState.session_id, pairs, passTurn);
-      if (destroyed) return;
+      if (destroyed || reqId !== matchReqSeq) return;
       isBusy = false;
       applyState(next, {
         prevState,
@@ -1299,7 +1369,7 @@ export function mountPaodekuai(container, { showToast }) {
         playDiffAudio: true,
       });
     } catch (err) {
-      if (destroyed) return;
+      if (destroyed || reqId !== matchReqSeq) return;
       // Clean rollback on failure
       isBusy = false;
       state = prevState;
@@ -1323,13 +1393,14 @@ export function mountPaodekuai(container, { showToast }) {
     laneState = { ai: null, human: null };
     updateButtons();
     $("pdkTurnStatus").textContent = "正在开启下一局…";
+    const reqId = matchReqSeq;
     try {
       const next = await api.nextRound(state.session_id);
-      if (destroyed) return;
+      if (destroyed || reqId !== matchReqSeq) return;
       isBusy = false;
       applyState(next);
     } catch (err) {
-      if (destroyed) return;
+      if (destroyed || reqId !== matchReqSeq) return;
       isBusy = false;
       updateValidatorLocal();
       showToast(err.message || "开启下一局失败", true);
@@ -1450,8 +1521,8 @@ export function mountPaodekuai(container, { showToast }) {
     const od = replayData.outcome_detail || {};
     const myNet = Number((replayData.final_scores || [0, 0])[0] || 0);
     const tags = [
-      `<span class="otag ${replayData.winner === 0 ? "win" : "red"}">${replayData.winner === 0 ? "我方胜" : `${esc(codename)}胜`}</span>`,
-      `<span class="otag">${replayData.first_player === 0 ? "我方先手" : `${esc(codename)}先手`}</span>`,
+      `<span class="otag ${replayData.winner === 0 ? "win" : "red"}">${replayData.winner === 0 ? "我方胜" : `${esc(getOppName())}胜`}</span>`,
+      `<span class="otag">${replayData.first_player === 0 ? "我方先手" : `${esc(getOppName())}先手`}</span>`,
       `<span class="otag">净分 ${formatSigned(myNet)}</span>`,
     ];
     if (od.is_full_guan) tags.push(`<span class="otag red">全关 ×2</span>`);
@@ -1479,7 +1550,7 @@ export function mountPaodekuai(container, { showToast }) {
       : null;
 
     if (replayStepIdx === 0) {
-      captionEl.textContent = `开局发牌 · ${replayData.first_player === 0 ? "我方先手" : `${codename}先手`}`;
+      captionEl.textContent = `开局发牌 · ${replayData.first_player === 0 ? "我方先手" : `${getOppName()}先手`}`;
       playedWrap.innerHTML = `<span class="lane-placeholder">点击「下一步」或「自动播放」逐步查看</span>`;
     } else {
       for (let i = 0; i < replayStepIdx; i++) {
@@ -1495,10 +1566,10 @@ export function mountPaodekuai(container, { showToast }) {
         }
       }
       const cur = replayData.history[replayStepIdx - 1];
-      const who = cur.player === 0 ? "我方" : codename;
+      const who = cur.player === 0 ? "我方" : getOppName();
       const bNote =
         cur.bomb_settled_to !== null && cur.bomb_settled_to !== undefined
-          ? ` · 💣 ${cur.bomb_settled_to === 0 ? "我方" : codename} +10`
+          ? ` · 💣 ${cur.bomb_settled_to === 0 ? "我方" : getOppName()} +10`
           : "";
       captionEl.textContent = `第 ${replayStepIdx} 手 · ${who}：${cur.label}${bNote}`;
 
@@ -1604,8 +1675,11 @@ export function mountPaodekuai(container, { showToast }) {
   }
 
   // Event bindings
-  $("pdkNewMatch").addEventListener("click", startNewMatch);
-  $("pdkBtnRestartSettle").addEventListener("click", startNewMatch);
+  container.querySelectorAll("#pdkTierSwitcher [data-tier]").forEach((btn) => {
+    btn.addEventListener("click", () => switchModelTier(btn.dataset.tier));
+  });
+  $("pdkNewMatch").addEventListener("click", () => startNewMatch());
+  $("pdkBtnRestartSettle").addEventListener("click", () => startNewMatch());
   $("pdkBtnPlay").addEventListener("click", () => submitMove(false));
   $("pdkBtnPass").addEventListener("click", () => submitMove(true));
   $("pdkBtnSuggest").addEventListener("click", cycleSuggestion);

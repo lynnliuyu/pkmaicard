@@ -10,19 +10,44 @@ export const GAMES = [
     subtitle: "2 人 16 张经典规则",
     status: "live",
     statusLabel: "在线可挑战",
-    codename: "Charizard",
-    cnName: "喷火龙",
-    dexId: "#006",
     accent: "#164034",
     accentSoft: "#e0f5ec",
-    crestType: "flame",
     formatTag: "18 局制",
     tags: ["2 人 16 张", "有牌必管", "报单必大", "支持甩尾"],
     summary:
-      "面向经典 2 人 16 张跑得快规则打造的在线博弈对手，节奏明快，擅长残局收官、报单防单与炸弹把控。",
-    dexSummary:
-      "初代火系代号对手，主攻 2 人 16 张跑得快，擅长紧凑牌序、关键帧压制与残局精算。",
+      "面向经典 2 人 16 张跑得快规则打造的在线博弈对手，双档模型自由切换，覆盖热身切磋与残局精算对决。",
     route: "#/play/paodekuai",
+    defaultModel: "master",
+    models: [
+      {
+        id: "standard",
+        dex: "#005",
+        codename: "Charmeleon",
+        zhName: "火恐龙",
+        tierLabel: "标准档",
+        shortLabel: "标准",
+        tagline: "节奏明快，适合热身与常规实战切磋",
+        badge: "标准档",
+        crest: "ember",
+        accent: "#b8552a",
+        accentSoft: "#fbefe9",
+        route: "#/play/paodekuai?tier=standard",
+      },
+      {
+        id: "master",
+        dex: "#006",
+        codename: "Charizard",
+        zhName: "喷火龙",
+        tierLabel: "旗舰档",
+        shortLabel: "旗舰",
+        tagline: "擅长关键压制、报单防单与残局精算",
+        badge: "旗舰档",
+        crest: "flame",
+        accent: "#164034",
+        accentSoft: "#e0f5ec",
+        route: "#/play/paodekuai?tier=master",
+      },
+    ],
     loader: () => import("../games/paodekuai/table.js"),
   },
   {
@@ -101,11 +126,62 @@ export function getLiveGames() {
   return GAMES.filter((g) => g.status === "live");
 }
 
+export function getGameModels(game) {
+  if (!game) return [];
+  if (Array.isArray(game.models) && game.models.length > 0) {
+    return game.models;
+  }
+  return [
+    {
+      id: "default",
+      dex: game.dexId || "",
+      codename: game.codename || game.title,
+      zhName: game.cnName || game.title,
+      tierLabel: "",
+      shortLabel: "",
+      tagline: game.dexSummary || game.summary || "",
+      badge: "",
+      crest: game.crestType || "diamond",
+      accent: game.accent || "#164034",
+      accentSoft: game.accentSoft || "#e0f5ec",
+      route: game.route || "#/hub",
+    },
+  ];
+}
+
+export function getDefaultModel(game) {
+  const models = getGameModels(game);
+  if (models.length === 0) return null;
+  if (game?.defaultModel) {
+    const found = models.find((m) => m.id === game.defaultModel);
+    if (found) return found;
+  }
+  return models[models.length - 1];
+}
+
+export function getModelByTier(game, tierId) {
+  const models = getGameModels(game);
+  if (models.length === 0) return null;
+  if (tierId) {
+    const normalized = String(tierId).trim().toLowerCase();
+    const match = models.find((m) => m.id.toLowerCase() === normalized);
+    if (match) return match;
+  }
+  return getDefaultModel(game);
+}
+
 /**
  * Crisp geometric SVG crests — original minimal emblems, zero copyrighted art.
  */
 export function renderCrestSvg(crestType, color = "#164034", size = 30) {
   const s = Number(size) || 30;
+  if (crestType === "ember") {
+    return `<svg viewBox="0 0 36 36" width="${s}" height="${s}" fill="none" aria-hidden="true">
+      <path d="M18 4.5L27.5 19.2C27.5 25.4 23.3 30.5 18 30.5C12.7 30.5 8.5 25.4 8.5 19.2L18 4.5Z" stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/>
+      <polygon points="18,14.5 22.8,21.5 18,26.8 13.2,21.5" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="18" y1="8.5" x2="18" y2="12" stroke="${color}" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>`;
+  }
   if (crestType === "flame") {
     return `<svg viewBox="0 0 36 36" width="${s}" height="${s}" fill="none" aria-hidden="true">
       <path d="M18 4C22.5 10.2 28 14.2 28 21.2C28 27 23.5 31.5 18 31.5C12.5 31.5 8 27 8 21.2C8 16.5 10.7 13 13 10.8C13.2 13.7 14.8 15.2 15.8 15.8C15.4 11.4 16.5 7.4 18 4Z" stroke="${color}" stroke-width="2.2" stroke-linejoin="round"/>

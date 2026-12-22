@@ -1,5 +1,12 @@
 import { CONFIG } from "./config.js";
-import { GAMES, getGameBySlug, renderCrestSvg } from "./core/registry.js";
+import {
+  GAMES,
+  getDefaultModel,
+  getGameBySlug,
+  getGameModels,
+  getModelByTier,
+  renderCrestSvg,
+} from "./core/registry.js";
 import { navigate, startRouter } from "./core/router.js";
 import { sound } from "./core/sound.js";
 import { mountHub } from "./views/hub.js";
@@ -9,6 +16,14 @@ import { mountRules } from "./views/rules.js";
 const appEl = document.getElementById("app");
 let cleanupActiveView = null;
 let toastTimer = null;
+
+function updateSwitcherLabel(game, model) {
+  const labelEl = document.getElementById("switcherLabel");
+  if (!labelEl || !game) return;
+  const targetModel = model || getDefaultModel(game);
+  const suffix = targetModel?.zhName || targetModel?.codename || "";
+  labelEl.innerHTML = `${game.shortTitle}${suffix ? `<span class="sw-codename"> · ${suffix}</span>` : ""}`;
+}
 
 function showToast(msg, isError = false, ms = 2400) {
   const el = document.getElementById("toast");
@@ -36,6 +51,7 @@ function speakerIcon(muted) {
 
 function renderShell() {
   const defaultGame = getGameBySlug(CONFIG.defaultGame) || GAMES[0];
+  const defaultModel = getDefaultModel(defaultGame);
   appEl.innerHTML = `
     <header class="topbar">
       <div class="topbar-inner">
@@ -63,28 +79,38 @@ function renderShell() {
               aria-expanded="false"
             >
               <span class="switcher-dot"></span>
-              <span class="switcher-label" id="switcherLabel">${defaultGame.shortTitle}<span class="sw-codename"> · ${defaultGame.codename}</span></span>
+              <span class="switcher-label" id="switcherLabel">${defaultGame.shortTitle}<span class="sw-codename"> · ${defaultModel?.zhName || defaultModel?.codename || ""}</span></span>
               <span class="switcher-caret" aria-hidden="true">▾</span>
             </button>
 
             <div class="switcher-menu hidden" id="switcherMenu" role="menu">
               <div class="switcher-head">切换研习项目</div>
-              ${GAMES.map(
-                (g) => `
+              ${GAMES.map((g) => {
+                const models = getGameModels(g);
+                const primary = getDefaultModel(g);
+                const itemTitle =
+                  models.length > 1
+                    ? `${g.title} · 双档对手`
+                    : `${g.title} · ${primary?.codename || ""}`;
+                const itemSub =
+                  models.length > 1
+                    ? `${models.map((m) => m.dex).join(" / ")} · ${models.map((m) => m.zhName).join(" / ")}`
+                    : `${primary?.dex || ""} · ${g.subtitle}`;
+                return `
                   <button type="button" class="switcher-item" data-switch-slug="${g.slug}" role="menuitem">
                     <div style="display:flex;align-items:center;gap:9px;min-width:0;">
                       <span style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:${g.accentSoft};flex-shrink:0;">
-                        ${renderCrestSvg(g.crestType, g.accent, 18)}
+                        ${renderCrestSvg(primary?.crest, g.accent, 18)}
                       </span>
                       <div class="switcher-item-main">
-                        <span class="switcher-item-title">${g.title} · ${g.codename}</span>
-                        <span class="switcher-item-sub">${g.dexId} · ${g.subtitle}</span>
+                        <span class="switcher-item-title">${itemTitle}</span>
+                        <span class="switcher-item-sub">${itemSub}</span>
                       </div>
                     </div>
                     <span class="switcher-badge${g.status === "live" ? " live" : ""}">${g.status === "live" ? "在线" : "筹备"}</span>
                   </button>
-                `
-              ).join("")}
+                `;
+              }).join("")}
             </div>
           </div>
         </div>
@@ -177,7 +203,8 @@ function renderShell() {
       if (g.status === "live") {
         navigate(`#/play/${g.slug}`);
       } else {
-        showToast(`${g.title} · ${g.codename} 筹备中，先逛逛大厅吧`);
+        const primary = getDefaultModel(g);
+        showToast(`${g.title} · ${primary?.codename || ""} 筹备中，先逛逛大厅吧`);
         navigate("#/hub");
       }
     });
@@ -193,10 +220,10 @@ function updateActiveNav(route) {
     route.view === "play"
       ? getGameBySlug(route.slug) || getGameBySlug(CONFIG.defaultGame)
       : getGameBySlug(CONFIG.defaultGame);
-  const labelEl = document.getElementById("switcherLabel");
-  if (labelEl && activeGame) {
-    labelEl.innerHTML = `${activeGame.shortTitle}<span class="sw-codename"> · ${activeGame.codename}</span>`;
-  }
+  const activeModel =
+    route.view === "play" ? getModelByTier(activeGame, route.tier) : getDefaultModel(activeGame);
+  updateSwitcherLabel(activeGame, activeModel);
+
   document.querySelectorAll("[data-switch-slug]").forEach((btn) => {
     btn.classList.toggle("active", route.view === "play" && btn.dataset.switchSlug === activeGame?.slug);
   });
@@ -239,10 +266,15 @@ async function handleRoute(route) {
 
   try {
     const mod = await game.loader();
+    const mountOpts = {
+      showToast,
+      initialTier: route.tier || null,
+      onModelChange: (model) => updateSwitcherLabel(game, model),
+    };
     if (typeof mod.mountPaodekuai === "function") {
-      cleanupActiveView = mod.mountPaodekuai(root, { showToast });
+      cleanupActiveView = mod.mountPaodekuai(root, mountOpts);
     } else if (typeof mod.mount === "function") {
-      cleanupActiveView = mod.mount(root, { showToast });
+      cleanupActiveView = mod.mount(root, mountOpts);
     }
   } catch (err) {
     showToast(err.message || "加载游戏模块失败", true);
