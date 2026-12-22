@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.pt
+*.pth
+*.onnx
+*.sqlite*
+*.db
+.env*
+node_modules/
+__pycache__/
