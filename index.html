@@ -6,410 +6,311 @@
   <title>pkmaicard · AI 棋牌研究学习社</title>
   <meta
     name="description"
-    content="面向不完全信息博弈与棋牌 AI 的算法学习、基准评测与在线体验挑战实验室。"
+    content="pkmaicard AI 棋牌研究学习社 — 极简在线人机对战与博弈算法学习体验。"
   />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="#top" aria-label="pkmaicard 首页">
+    <div class="topbar-inner">
+      <a class="brand" href="#arena">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
-            <rect x="2" y="2" width="24" height="24" rx="7" stroke="currentColor" stroke-width="1.8" />
-            <circle cx="14" cy="14" r="4.5" stroke="currentColor" stroke-width="1.8" />
-            <line x1="2.8" y1="14" x2="9.5" y2="14" stroke="currentColor" stroke-width="1.8" />
-            <line x1="18.5" y1="14" x2="25.2" y2="14" stroke="currentColor" stroke-width="1.8" />
+          <svg viewBox="0 0 28 28" width="18" height="18" fill="none">
+            <circle cx="14" cy="14" r="10.5" stroke="currentColor" stroke-width="2" />
+            <circle cx="14" cy="14" r="3.4" stroke="currentColor" stroke-width="2" />
+            <line x1="3.5" y1="14" x2="10.4" y2="14" stroke="currentColor" stroke-width="2" />
+            <line x1="17.6" y1="14" x2="24.5" y2="14" stroke="currentColor" stroke-width="2" />
           </svg>
         </span>
-        <span class="brand-text">
-          <strong>pkmaicard</strong>
-          <span class="brand-sub">AI 棋牌研究学习社</span>
-        </span>
+        <span class="brand-name">pkmaicard</span>
+        <span class="brand-sep">·</span>
+        <span class="brand-tag">AI 棋牌研究学习社</span>
       </a>
 
-      <nav class="nav" aria-label="主导航">
+      <nav class="topnav" aria-label="主导航">
+        <a href="#arena" class="active">在线对战</a>
         <a href="#dex">模型图鉴</a>
-        <a href="#benchmarks">盲测成绩</a>
-        <a href="#arena">在线体验</a>
-        <a href="#research">研究笔记</a>
-        <a class="nav-tg" id="nav-tg-link" href="https://t.me/pkmaicard" target="_blank" rel="noopener noreferrer">
-          TG 交流合作 ↗
-        </a>
+        <a href="#rules">规则</a>
       </nav>
+
+      <a class="tg-pill" href="https://t.me/pkmaicard" target="_blank" rel="noopener noreferrer">
+        交流合作 @pkmaicard ↗
+      </a>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">OPEN STUDY · 不完全信息博弈实验室</p>
-          <h1>用自博弈强化学习，<br />打造可验证的棋牌 AI 图鉴。</h1>
-          <p class="lead">
-            <strong>pkmaicard</strong> 专注于棋牌博弈算法研究、复式对称盲测评测与人机互动体验。
-            每一代训练出的模型都会以独立的宝可梦代号入档，记录它从规则基线到千万局自博弈的真实进化曲线。
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#arena">体验在线挑战</a>
-            <a class="btn btn-secondary" href="#benchmarks">查看盲测数据</a>
+  <main>
+    <!-- Primary Full-Viewport Arena -->
+    <section class="arena-section" id="arena" aria-label="在线对战台">
+      <div class="arena-layout">
+        <!-- Main Tabletop -->
+        <div class="tabletop">
+          <!-- Tabletop Header Strip -->
+          <div class="table-head">
+            <div class="table-head-left">
+              <div class="model-chip">
+                <span class="status-dot" id="connDot"></span>
+                <span class="model-dex">#006</span>
+                <strong>Charizard · 喷火龙</strong>
+              </div>
+              <div class="round-chip" id="roundChip">第 — / 18 局</div>
+              <div class="round-dots" id="roundDots" aria-label="18 局进度"></div>
+            </div>
+
+            <div class="table-head-right">
+              <button class="tbtn" id="btnToggleCounter" type="button" aria-pressed="true">记牌器</button>
+              <button class="tbtn" id="btnNewMatch" type="button">新开一场</button>
+            </div>
           </div>
-          <p class="hero-note" id="api-status-pill">
-            <span class="dot dot-pending" id="api-status-dot"></span>
-            <span id="api-status-text">云端对局 API 接入准备中 · 公开域名就绪后一键开放挑战</span>
-          </p>
+
+          <!-- Public Unseen Card Counter -->
+          <div class="counter-strip" id="counterStrip" aria-label="未见牌统计"></div>
+
+          <!-- Tabletop Felt Canvas -->
+          <div class="felt" id="feltCanvas">
+            <!-- Opponent Seat -->
+            <div class="seat-opp">
+              <div class="opp-meta">
+                <span class="seat-pill" id="oppBadge">Charizard</span>
+                <span class="lead-pill hidden" id="oppLeadTag">先手</span>
+                <span class="count-pill" id="oppCountPill">剩余 — 张</span>
+                <span class="alert-pill hidden" id="singletonAlert">对手报单 · 必出最大单</span>
+              </div>
+              <div class="opp-cards" id="oppCardsRow" aria-label="AI 手牌"></div>
+            </div>
+
+            <!-- Center Trick Stage -->
+            <div class="center-stage">
+              <div class="stage-status-row">
+                <div class="turn-pill" id="turnStatus">正在发牌，连接对手…</div>
+                <div class="bomb-pending hidden" id="pendingBombPill"></div>
+              </div>
+
+              <div class="trick-display" id="trickDisplay">
+                <div class="trick-meta" id="trickMeta"></div>
+                <div class="trick-cards" id="trickCardsRow">
+                  <div class="trick-empty" id="trickEmpty">正在进入牌桌…</div>
+                </div>
+              </div>
+
+              <div class="pass-note hidden" id="passNote"></div>
+            </div>
+
+            <!-- Human Seat -->
+            <div class="seat-human">
+              <div class="validator-row">
+                <div class="human-meta">
+                  <span class="seat-pill" id="humanBadge">我方</span>
+                  <span class="lead-pill hidden" id="humanLeadTag">先手</span>
+                  <span class="count-pill" id="humanCountPill">— 张</span>
+                </div>
+                <div class="validator-pill" id="validatorBar">点击或按住横划选牌</div>
+              </div>
+
+              <div class="hand-tray" id="humanHandRow" aria-label="我的手牌"></div>
+
+              <div class="action-bar">
+                <button class="abtn abtn-primary" id="btnPlay" type="button" disabled>出牌</button>
+                <button class="abtn abtn-soft" id="btnSuggest" type="button" disabled>提示</button>
+                <button class="abtn abtn-soft" id="btnClear" type="button" disabled>重选</button>
+                <button class="abtn abtn-pass" id="btnPass" type="button" disabled>要不起</button>
+              </div>
+            </div>
+
+            <!-- Round / Match Settlement Overlay -->
+            <div class="settlement hidden" id="roundOverlay" role="dialog" aria-modal="false">
+              <div class="settlement-card">
+                <div class="settlement-head">
+                  <div>
+                    <h2 id="roundEndTitle">本局结束</h2>
+                    <div class="settlement-tags" id="roundEndTags"></div>
+                  </div>
+                  <button class="icon-close" id="btnDismissOverlay" type="button" title="收起查看牌面">×</button>
+                </div>
+
+                <div class="settlement-scores" id="roundEndScores"></div>
+
+                <div class="reveal-block">
+                  <div class="reveal-label" id="revealAiTitle">Charizard 剩余手牌</div>
+                  <div class="reveal-cards" id="revealAiCards"></div>
+                </div>
+
+                <div class="reveal-block">
+                  <div class="reveal-label">本局底牌（16 张）</div>
+                  <div class="reveal-cards" id="revealDeadCards"></div>
+                </div>
+
+                <div class="settlement-actions">
+                  <button class="abtn abtn-primary" id="btnNextRound" type="button">下一局</button>
+                  <button class="abtn abtn-soft" id="btnRestartOverlay" type="button">新开一场</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reopen settlement button when user dismissed overlay -->
+            <button class="reopen-pill hidden" id="btnReopenOverlay" type="button">查看本局结算 / 进入下一局</button>
+          </div>
         </div>
 
-        <aside class="hero-card" aria-label="现役冠军模型卡片">
-          <div class="card-head">
-            <span class="dex-tag">#006 · 现役总冠军</span>
-            <span class="suit-row" aria-hidden="true">♠ ♥ ♣ ♦</span>
+        <!-- Right Match Overview Panel -->
+        <aside class="sidebar" aria-label="整场战况">
+          <div class="score-summary">
+            <div class="summary-top">
+              <span class="summary-title">整场战况</span>
+              <span class="summary-progress" id="matchProgressText">0 / 18 局</span>
+            </div>
+
+            <div class="score-duel">
+              <div class="duel-side">
+                <span class="duel-label">我方</span>
+                <strong class="duel-val" id="scoreMe">0</strong>
+              </div>
+              <div class="duel-vs">VS</div>
+              <div class="duel-side">
+                <span class="duel-label">Charizard</span>
+                <strong class="duel-val" id="scoreAi">0</strong>
+              </div>
+            </div>
+
+            <div class="summary-meta">
+              <span id="wlSummary">胜 0 · 负 0</span>
+              <span id="bombSummary">本局炸弹 0</span>
+            </div>
+
+            <div class="progress-track">
+              <div class="progress-fill" id="matchProgressBar" style="width:0%"></div>
+            </div>
           </div>
-          <div class="champion-title">
-            <div class="champion-name">Charizard-XL</div>
-            <div class="champion-zh">喷火龙 · XL</div>
+
+          <div class="side-tabs" role="tablist">
+            <button class="side-tab active" id="tabRounds" type="button" role="tab" aria-selected="true">
+              18 局战绩
+            </button>
+            <button class="side-tab" id="tabMoves" type="button" role="tab" aria-selected="false">
+              本局出牌 <span class="tab-badge" id="moveCountBadge">0</span>
+            </button>
           </div>
-          <p class="champion-desc">
-            2 人 16 张经典跑得快（暗牌、必须管、报单必大、三 A 炸、全关/反关）。
-            采用 <code>v2</code> 状态编码 + 双层出牌历史 GRU + 神经信念采样与精确残局求解。
-          </p>
-          <dl class="champion-stats">
-            <div>
-              <dt>参数规模</dt>
-              <dd>12.28M</dd>
-            </div>
-            <div>
-              <dt>累计自博弈</dt>
-              <dd>5,104 万局</dd>
-            </div>
-            <div>
-              <dt>盲测战绩</dt>
-              <dd>5 战全胜</dd>
-            </div>
-            <div>
-              <dt>峰值 Elo 差</dt>
-              <dd>+88.7</dd>
-            </div>
-          </dl>
-          <div class="card-foot">
-            <span>权重永久留存服务端 · 不随前端公开</span>
+
+          <div class="side-body" id="panelRounds">
+            <div class="empty-note">每局结算后自动记录胜负、全关、保本与净分，完整呈现一整场走势。</div>
+          </div>
+
+          <div class="side-body hidden" id="panelMoves">
+            <div class="empty-note">本局尚未出牌。</div>
+          </div>
+
+          <div class="side-foot">
+            <div class="shortcuts">快捷键：Enter 出牌 · H 提示 · P 要不起 · Esc 重选</div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- Model Dex -->
-    <section class="section" id="dex">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">MODEL DEX</p>
-          <h2>模型图鉴与演进路线</h2>
-          <p class="section-sub">后续新棋牌、新搜索架构与蒸馏模型，都将持续纳入图鉴进行同台复式评测。</p>
+    <!-- Minimal Model Dex -->
+    <section class="info-section" id="dex">
+      <div class="info-inner">
+        <div class="info-head">
+          <span class="kicker">MODEL DEX</span>
+          <h2>模型图鉴</h2>
+          <p>每一代不同玩法的棋牌 AI 都以独立代号入档，持续开放给玩家在线切磋体验。</p>
         </div>
 
         <div class="dex-grid">
-          <article class="dex-card dex-active">
-            <div class="dex-card-top">
-              <span class="dex-num">#006</span>
-              <span class="badge badge-live">现役冠军</span>
+          <article class="dex-item dex-live">
+            <div class="dex-top">
+              <span class="dex-id">#006</span>
+              <span class="dex-state live">在线可挑战</span>
             </div>
-            <h3>Charizard-XL</h3>
-            <p class="dex-zh">喷火龙 · XL — 跑得快 2 人 16 张</p>
-            <p class="dex-body">
-              从 3.1M 基线扩参蒸馏至 12.28M 参数，结合 42 维出牌历史序列建模与残局 Alpha-Beta 精算，
-              首次实现纯零搜索网络反超 12 采样信念搜索。
-            </p>
-            <div class="dex-meta">
-              <span>未见集损失 0.4544</span>
-              <span>复式盲测 500 副</span>
-            </div>
+            <h3>Charizard</h3>
+            <p class="dex-cn">喷火龙 · 跑得快（2 人 16 张）</p>
+            <p class="dex-desc">面向 2 人经典 16 张跑得快规则，擅长残局收官、报单防单与炸弹节奏控制。</p>
           </article>
 
-          <article class="dex-card">
-            <div class="dex-card-top">
-              <span class="dex-num">#150</span>
-              <span class="badge">规划中</span>
+          <article class="dex-item">
+            <div class="dex-top">
+              <span class="dex-id">#150</span>
+              <span class="dex-state">规划中</span>
             </div>
             <h3>Mewtwo</h3>
-            <p class="dex-zh">超梦 — 多人不完全信息博弈</p>
-            <p class="dex-body">
-              探索三人合作与对抗（如斗地主类玩法）中的隐式角色协同、记牌信念传播与多智能体自博弈平衡。
-            </p>
-            <div class="dex-meta">
-              <span>多智能体协同</span>
-              <span>敬请期待</span>
-            </div>
+            <p class="dex-cn">超梦 · 多人博弈玩法</p>
+            <p class="dex-desc">探索三人协作与对抗类纸牌中的隐式配合与残局推演。</p>
           </article>
 
-          <article class="dex-card">
-            <div class="dex-card-top">
-              <span class="dex-num">#448</span>
-              <span class="badge">规划中</span>
+          <article class="dex-item">
+            <div class="dex-top">
+              <span class="dex-id">#448</span>
+              <span class="dex-state">规划中</span>
             </div>
             <h3>Lucario</h3>
-            <p class="dex-zh">路卡利欧 — 残局求解与搜索优化</p>
-            <p class="dex-body">
-              专注低算力 CPU 下的轻量化搜索蒸馏、剪枝策略与更深层级的精确残局反演研究。
-            </p>
-            <div class="dex-meta">
-              <span>高效搜索蒸馏</span>
-              <span>敬请期待</span>
-            </div>
+            <p class="dex-cn">路卡利欧 · 棋类残局</p>
+            <p class="dex-desc">专注经典棋类与深度残局求解体验。</p>
           </article>
 
-          <article class="dex-card">
-            <div class="dex-card-top">
-              <span class="dex-num">#094</span>
-              <span class="badge">规划中</span>
+          <article class="dex-item">
+            <div class="dex-top">
+              <span class="dex-id">#094</span>
+              <span class="dex-state">规划中</span>
             </div>
             <h3>Gengar</h3>
-            <p class="dex-zh">耿鬼 — 对手建模与风格适配</p>
-            <p class="dex-body">
-              研究基于历史出牌偏好的贝叶斯对手建模，对比不同激进/保守风格人类玩家的策略响应。
-            </p>
-            <div class="dex-meta">
-              <span>对手画像推断</span>
-              <span>敬请期待</span>
-            </div>
+            <p class="dex-cn">耿鬼 · 风格化对手</p>
+            <p class="dex-desc">尝试不同博弈风格与节奏策略的互动体验。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Benchmarks -->
-    <section class="section section-alt" id="benchmarks">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">DUPLICATE DEAL BENCHMARK</p>
-          <h2>复式对称盲测成绩单</h2>
-          <p class="section-sub">
-            使用 500 副未见随机牌局（1,000 局交换先手与手牌对称结算），有效消除牌运随机误差。
-          </p>
+    <!-- Minimal Rules Reference -->
+    <section class="info-section info-border" id="rules">
+      <div class="info-inner">
+        <div class="info-head">
+          <span class="kicker">RULES</span>
+          <h2>2 人 16 张跑得快规则</h2>
         </div>
 
-        <div class="bench-layout">
-          <div class="table-wrap">
-            <table class="bench-table">
-              <thead>
-                <tr>
-                  <th>挑战模式</th>
-                  <th>对阵基线</th>
-                  <th>净胜分 / 副</th>
-                  <th>单局胜率</th>
-                  <th>副胜率</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>纯神经（零搜索）</strong></td>
-                  <td>启发式专家</td>
-                  <td class="num pos">+2.531 ± 0.207</td>
-                  <td class="num">59.40%</td>
-                  <td class="num">73.10%</td>
-                </tr>
-                <tr>
-                  <td><strong>纯神经（零搜索）</strong></td>
-                  <td>v1 / v2 历史代</td>
-                  <td class="num pos">+1.807 / +1.369</td>
-                  <td class="num">全胜</td>
-                  <td class="num">横扫</td>
-                </tr>
-                <tr>
-                  <td><strong>纯神经（零搜索）</strong></td>
-                  <td>BeliefSearch (n=12)</td>
-                  <td class="num pos">+0.240 ± 0.331</td>
-                  <td class="num">51.75%</td>
-                  <td class="num">首次纯网反超</td>
-                </tr>
-                <tr class="row-highlight">
-                  <td><strong>神经信念搜索</strong></td>
-                  <td>启发式专家</td>
-                  <td class="num pos">+2.760 ± 0.401</td>
-                  <td class="num">62.50%</td>
-                  <td class="num">+88.7 Elo</td>
-                </tr>
-                <tr class="row-highlight">
-                  <td><strong>神经信念搜索</strong></td>
-                  <td>BeliefSearch (n=12)</td>
-                  <td class="num pos">+0.920 ± 0.347</td>
-                  <td class="num">54.00%</td>
-                  <td class="num">58.50%</td>
-                </tr>
-                <tr class="row-highlight">
-                  <td><strong>神经信念搜索</strong></td>
-                  <td>纯神经自身</td>
-                  <td class="num pos">+1.100 ± 0.374</td>
-                  <td class="num">55.50%</td>
-                  <td class="num">61.50%</td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="rules-grid">
+          <div class="rule-card">
+            <strong>48 张牌 · 16 张暗牌</strong>
+            <p>去除黑桃 A 与 3 张 2（仅留黑桃 2），双方各发 16 张，余 16 张暗置底牌，每局结束后公开。</p>
           </div>
-
-          <div class="chart-card" aria-label="净胜分对比图">
-            <h3>相对启发式专家净胜分（分/副）</h3>
-            <p class="chart-sub">数值越高代表长期平均每副牌净赢越多分</p>
-            <div class="bar-list" id="bench-bars"></div>
+          <div class="rule-card">
+            <strong>有牌必管 · 报单必大</strong>
+            <p>能压过上家必须出牌；对手仅剩 1 张牌时，出单张必须出手中最大单张。</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Arena -->
-    <section class="section" id="arena">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">PLAYGROUND &amp; API HOOK</p>
-          <h2>在线人机挑战台</h2>
-          <p class="section-sub">
-            公开前端通过独立的 HTTPS 体验 API 请求模型出牌，权重与核心评分细节始终保留在服务端。
-          </p>
-        </div>
-
-        <div class="arena-shell">
-          <div class="arena-table">
-            <div class="arena-top-bar">
-              <div>
-                <span class="seat-label">AI 对手 · <strong>Charizard-XL（喷火龙 · XL）</strong></span>
-                <span class="seat-sub" id="arena-mode-note">仅作算法学习体验 · 2 人 16 张 · 必须管 / 报单必大</span>
-              </div>
-              <div class="arena-top-actions">
-                <span class="score-pill" id="arena-scoreboard">第 0/18 局 · 我 0 : 0 AI</span>
-                <button class="btn btn-small btn-ghost" id="btn-new-match" type="button">
-                  开始挑战
-                </button>
-              </div>
-            </div>
-
-            <div class="table-felt">
-              <div class="opponent-zone">
-                <div class="card-backs" id="ai-card-backs" aria-hidden="true">
-                  <span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <div class="table-pill-row">
-                  <div class="table-pill" id="ai-count-pill">AI 剩余：—</div>
-                  <div class="table-pill pill-alert hidden" id="opp-single-pill">对手报单！</div>
-                  <div class="table-pill" id="bomb-score-pill">炸弹分：我 0 / AI 0</div>
-                </div>
-              </div>
-
-              <div class="center-zone" id="arena-center-msg">
-                <p class="center-title" id="arena-title">点击「开始挑战」直接对战 Charizard-XL</p>
-                <p class="center-desc" id="arena-desc">
-                  点击下方手牌选中 / 取消，支持单张、对子、顺子、连对、三带二、飞机、四带三与炸弹。
-                  所有推理都在云端完成，绝不向浏览器暴露模型权重与内部评分。
-                </p>
-                <div class="trick-cards" id="trick-cards" aria-live="polite"></div>
-                <p class="arena-feedback hidden" id="arena-feedback" role="alert"></p>
-                <div class="center-actions" id="arena-center-actions">
-                  <button class="btn btn-primary btn-small" id="btn-start-inline" type="button">
-                    开始挑战 Charizard-XL
-                  </button>
-                  <button class="btn btn-secondary btn-small" id="btn-check-api" type="button">
-                    检测 API 连通
-                  </button>
-                </div>
-              </div>
-
-              <div class="player-zone">
-                <div class="hand-preview" id="hand-preview" aria-label="我的手牌"></div>
-                <div class="play-controls hidden" id="play-controls">
-                  <button class="btn btn-primary btn-small" id="btn-play-cards" type="button" disabled>
-                    出牌（已选 0 张）
-                  </button>
-                  <button class="btn btn-ghost btn-small" id="btn-clear-sel" type="button">
-                    重选
-                  </button>
-                  <button class="btn btn-secondary btn-small" id="btn-pass-turn" type="button">
-                    要不起
-                  </button>
-                  <button class="btn btn-primary btn-small hidden" id="btn-next-round" type="button">
-                    下一局 →
-                  </button>
-                </div>
-                <div class="mini-log hidden" id="arena-history" aria-label="近期出牌记录"></div>
-              </div>
-            </div>
+          <div class="rule-card">
+            <strong>全牌型 · 支持甩尾</strong>
+            <p>支持单张、对子、顺子、连对、三带二、飞机、四带三与炸弹；最后一手可甩尾出完。</p>
           </div>
-
-          <aside class="arena-info">
-            <h3>为什么采用「前端公开 + API 隔离」？</h3>
-            <ul class="clean-list">
-              <li>
-                <strong>模型零泄露</strong>
-                <span>神经网络权重与推理服务仅运行在受控后端，GitHub 仓库只含静态网页代码。</span>
-              </li>
-              <li>
-                <strong>体验与研究分离</strong>
-                <span>公开体验接口按 IP 限流，只返回当手出牌动作，不暴露 Top-5 候选与内部 Q 值。</span>
-              </li>
-              <li>
-                <strong>一行配置上线</strong>
-                <span>域名就绪后只需修改 <code>config.js</code> 的 <code>apiBaseUrl</code> 即可启用真实对局。</span>
-              </li>
-            </ul>
-            <div class="contact-box">
-              <span class="contact-label">交流 / 合作 / 约战</span>
-              <a class="contact-handle" href="https://t.me/pkmaicard" target="_blank" rel="noopener noreferrer">
-                Telegram: @pkmaicard ↗
-              </a>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- Research Notes -->
-    <section class="section section-alt" id="research">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">STUDY NOTES</p>
-          <h2>学习方法与核心亮点</h2>
-        </div>
-
-        <div class="notes-grid">
-          <article class="note-card">
-            <span class="note-step">01</span>
-            <h3>反过拟合自博弈管线</h3>
-            <p>
-              通过验证集胜负损失监控、历史联赛池对抗与回放比控制，避免模型陷入“自己打自己”的策略退化与局部死循环。
-            </p>
-          </article>
-          <article class="note-card">
-            <span class="note-step">02</span>
-            <h3>出牌历史 GRU + 信念约束</h3>
-            <p>
-              结合 42 维出牌历史序列与“要不起 / PASS”硬约束推断对手可能持牌，让网络在关键轮次学会控顶、防反关与保本。
-            </p>
-          </article>
-          <article class="note-card">
-            <span class="note-step">03</span>
-            <h3>复式对称零运气评测</h3>
-            <p>
-              每副测试牌交换双方座位与手牌再战一局，彻底剔除发牌好坏带来的随机波动，只用置信区间说话。
-            </p>
-          </article>
+          <div class="rule-card">
+            <strong>三 A 炸 · 炸弹 +10</strong>
+            <p>三张 A 视为最大炸弹；炸弹压制成功且对方要不起时即时结算 +10 分。</p>
+          </div>
+          <div class="rule-card">
+            <strong>全关 / 反关 ×2 · 剩 1 保本</strong>
+            <p>对手一张未出计全关双倍，先手仅出 1 手被跑完计反关双倍；输方仅剩 1 张牌不扣牌分。</p>
+          </div>
+          <div class="rule-card">
+            <strong>18 局完整一场</strong>
+            <p>首局随机决定先手，第 2 局起由上局胜者先出，右侧面板实时记录整场 18 局走势。</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>
+    <div class="footer-inner">
+      <div class="footer-left">
         <strong>pkmaicard · AI 棋牌研究学习社</strong>
-        <p class="disclaimer">
-          免责声明：本项目仅用于 AI 博弈算法学习、科研评测展示与技术交流，不涉及任何真钱交易、充值或赌博功能。
-          本项目为非官方爱好者研究学习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 无任何关联或背书关系。
-        </p>
+        <p>仅用于 AI 博弈算法学习与人机对战体验交流，不涉及任何资金往来或赌博功能。非官方爱好者研究项目，与 Nintendo / The Pokémon Company 无关。</p>
       </div>
-      <div class="footer-links">
-        <a href="https://github.com/lynnliuyu/pkmaicard" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
-        <a href="https://t.me/pkmaicard" target="_blank" rel="noopener noreferrer">Telegram @pkmaicard</a>
+      <div class="footer-right">
+        <a href="https://t.me/pkmaicard" target="_blank" rel="noopener noreferrer">Telegram @pkmaicard ↗</a>
+        <a href="https://github.com/lynnliuyu/pkmaicard" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
   <script src="./config.js"></script>
   <script src="./app.js"></script>
