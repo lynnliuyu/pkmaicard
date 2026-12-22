@@ -3,7 +3,7 @@
 // Once ready, set e.g. apiBaseUrl: "https://api.pkmaicard.top" (no trailing slash).
 window.PKM_CONFIG = {
   siteName: "pkmaicard",
-  apiBaseUrl: "",
+  apiBaseUrl: "https://api.pkmaicard.top",
   telegramHandle: "@pkmaicard",
   telegramUrl: "https://t.me/pkmaicard",
   activeModel: {
