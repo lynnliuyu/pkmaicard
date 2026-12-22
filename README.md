@@ -1,7 +1,7 @@
 # pkmaicard · AI 棋牌研究学习社
 
 > 以算法学习、自博弈强化学习研究与人机对局体验为主的非商业交流空间。  
-> **在线展示页（GitHub Pages）**：<https://lynnliuyu.github.io/pkmaicard/>  
+> **在线体验与挑战官网**：<https://pkmaicard.top/>  
 > **交流与合作 Telegram**：[@pkmaicard](https://t.me/pkmaicard)
 
 ---
