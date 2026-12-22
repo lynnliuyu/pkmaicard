@@ -1,0 +1,59 @@
+import { CONFIG } from "../config.js";
+
+const API_BASE = String(CONFIG.apiBaseUrl || "").replace(/\/+$/, "");
+
+async function request(method, path, body, timeoutMs = 15000) {
+  if (!API_BASE) {
+    throw new Error("对局服务地址未配置");
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${API_BASE}${path}`, {
+      method,
+      headers: body !== undefined ? { "Content-Type": "application/json" } : {},
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const err = new Error(data.detail || `服务暂不可用（HTTP ${res.status}）`);
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      throw new Error("网络请求超时，请稍后重试");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export const api = {
+  health() {
+    return request("GET", "/health", undefined, 8000);
+  },
+  newMatch() {
+    return request("POST", "/public/match/new", {});
+  },
+  play(sessionId, cards, passTurn = false) {
+    return request("POST", `/public/match/${encodeURIComponent(sessionId)}/play`, {
+      cards,
+      pass_turn: Boolean(passTurn),
+    });
+  },
+  nextRound(sessionId) {
+    return request("POST", `/public/match/${encodeURIComponent(sessionId)}/next_round`, {});
+  },
+  getReplay(sessionId, roundNum) {
+    return request(
+      "GET",
+      `/public/match/${encodeURIComponent(sessionId)}/replay/${encodeURIComponent(roundNum)}`,
+      undefined,
+      10000
+    );
+  },
+};
