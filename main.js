@@ -78,7 +78,7 @@ function renderShell() {
               aria-haspopup="menu"
               aria-expanded="false"
             >
-              <span class="switcher-dot"></span>
+              <img class="switcher-icon" src="./assets/art/favicon-192.png" alt="" width="20" height="20" />
               <span class="switcher-label" id="switcherLabel">${defaultGame.shortTitle}<span class="sw-codename"> · ${defaultModel?.zhName || defaultModel?.codename || ""}</span></span>
               <span class="switcher-caret" aria-hidden="true">▾</span>
             </button>
@@ -90,18 +90,19 @@ function renderShell() {
                 const primary = getDefaultModel(g);
                 const itemTitle =
                   models.length > 1
-                    ? `${g.title} · 双档对手`
-                    : `${g.title} · ${primary?.codename || ""}`;
+                    ? `${g.title} · ${g.evolutionLine || "双档对手"}`
+                    : `${g.title} · ${primary?.zhName || ""}`;
                 const itemSub =
                   models.length > 1
-                    ? `${models.map((m) => m.dex).join(" / ")} · ${models.map((m) => m.zhName).join(" / ")}`
-                    : `${primary?.dex || ""} · ${g.subtitle}`;
+                    ? `${models.map((m) => `${m.dex} ${m.zhName}`).join(" / ")}`
+                    : `${primary?.dex || ""} ${primary?.codename || ""} · ${g.subtitle}`;
+                const iconHtml = g.icon
+                  ? `<img class="switcher-item-img" src="./${g.icon}" alt="" width="28" height="28" />`
+                  : `<span class="switcher-item-crest" style="background:${g.accentSoft};">${renderCrestSvg(primary?.crest, g.accent, 18)}</span>`;
                 return `
                   <button type="button" class="switcher-item" data-switch-slug="${g.slug}" role="menuitem">
-                    <div style="display:flex;align-items:center;gap:9px;min-width:0;">
-                      <span style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:${g.accentSoft};flex-shrink:0;">
-                        ${renderCrestSvg(primary?.crest, g.accent, 18)}
-                      </span>
+                    <div class="switcher-item-lead">
+                      ${iconHtml}
                       <div class="switcher-item-main">
                         <span class="switcher-item-title">${itemTitle}</span>
                         <span class="switcher-item-sub">${itemSub}</span>
@@ -204,7 +205,7 @@ function renderShell() {
         navigate(`#/play/${g.slug}`);
       } else {
         const primary = getDefaultModel(g);
-        showToast(`${g.title} · ${primary?.codename || ""} 筹备中，先逛逛大厅吧`);
+        showToast(`${g.title} · ${primary?.displayName || ""}，先逛逛大厅吧`);
         navigate("#/hub");
       }
     });
@@ -228,7 +229,6 @@ function updateActiveNav(route) {
     btn.classList.toggle("active", route.view === "play" && btn.dataset.switchSlug === activeGame?.slug);
   });
 
-  // On desktop arena view, keep footer quietly below the fold so tabletop owns full viewport
   const footer = document.getElementById("globalFooter");
   if (footer) {
     footer.classList.toggle("hidden", false);

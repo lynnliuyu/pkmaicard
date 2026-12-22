@@ -158,9 +158,13 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
   let activeModel = getModelByTier(gameMeta, initialTier);
   let matchReqSeq = 0;
 
-  const getOppName = () => activeModel?.codename || "Charizard";
-  const getOppZh = () => activeModel?.zhName || "喷火龙";
-  const getOppShortTier = () => activeModel?.shortLabel || "旗舰";
+  const getOppName = () => activeModel?.zhName || "妙蛙花";
+  const getOppCodename = () => activeModel?.codename || "Venusaur";
+  const getOppEdition = () => activeModel?.edition || activeModel?.tierLabel || "旗舰版";
+  const getOppDisplayName = () =>
+    activeModel?.displayName || `${getOppName()}（${getOppCodename()} · ${getOppEdition()}）`;
+  const getOppCompactLabel = () => `${getOppName()} · ${getOppCodename()}`;
+  const getOppShortTier = () => getOppEdition();
 
   container.innerHTML = `
     <section class="arena-view" aria-label="跑得快在线对战台">
@@ -174,14 +178,15 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
                 ${models
                   .map((m) => {
                     const isActive = m.id === activeModel?.id;
+                    const fullLbl = m.shortLabel || `${m.zhName} · ${m.tierLabel}`;
                     return `<button
                       type="button"
                       class="tier-btn${isActive ? " active" : ""}"
                       data-tier="${esc(m.id)}"
                       role="tab"
                       aria-selected="${isActive}"
-                      title="${esc(`${m.dex} ${m.codename} · ${m.zhName}（${m.tierLabel}）`)}"
-                    >${esc(m.zhName)} · ${esc(m.shortLabel || m.tierLabel)}</button>`;
+                      title="${esc(`${m.dex} ${m.displayName || fullLbl}`)}"
+                    ><span class="tier-label-full">${esc(fullLbl)}</span><span class="tier-label-short">${esc(m.zhName)}</span></button>`;
                   })
                   .join("")}
               </div>
@@ -200,7 +205,7 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
             <!-- Opponent Seat -->
             <div class="seat-opp">
               <div class="seat-meta">
-                <span class="seat-pill" id="pdkOppBadge">${esc(getOppName())}</span>
+                <span class="seat-pill" id="pdkOppBadge"><span class="opp-name-full">${esc(getOppDisplayName())}</span><span class="opp-name-short">${esc(getOppCompactLabel())}</span></span>
                 <span class="lead-pill hidden" id="pdkOppLead">先手</span>
                 <span class="count-pill" id="pdkOppCount">剩余 — 张</span>
                 <span class="alert-pill hidden" id="pdkSingletonAlert">报单 · 必出最大单</span>
@@ -309,7 +314,7 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
               </div>
               <div class="duel-vs">VS</div>
               <div class="duel-side">
-                <span class="duel-label" id="pdkDuelAiLabel">${esc(getOppName())}<span class="duel-tier"> · ${esc(getOppShortTier())}</span></span>
+                <span class="duel-label" id="pdkDuelAiLabel">${esc(getOppCompactLabel())}<span class="duel-tier">${esc(getOppShortTier())}</span></span>
                 <strong class="duel-val" id="pdkScoreAi">0</strong>
               </div>
             </div>
@@ -450,11 +455,13 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
     const opp = getOppName();
     const oppTier = getOppShortTier();
     const badge = $("pdkOppBadge");
-    if (badge) badge.textContent = opp;
+    if (badge) {
+      badge.innerHTML = `<span class="opp-name-full">${esc(getOppDisplayName())}</span><span class="opp-name-short">${esc(getOppCompactLabel())}</span>`;
+    }
     const laneName = $("pdkAiLaneName");
     if (laneName) laneName.innerHTML = `<span class="ldot"></span>${esc(opp)} 出牌`;
     const duelLabel = $("pdkDuelAiLabel");
-    if (duelLabel) duelLabel.innerHTML = `${esc(opp)}<span class="duel-tier"> · ${esc(oppTier)}</span>`;
+    if (duelLabel) duelLabel.innerHTML = `${esc(getOppCompactLabel())}<span class="duel-tier">${esc(oppTier)}</span>`;
     const revealLabel = $("pdkRevealAiLabel");
     if (revealLabel) {
       const remLen = Array.isArray(state?.ai_cards) ? state.ai_cards.length : null;
@@ -1253,14 +1260,14 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
     $("pdkSettlement")?.classList.add("hidden");
     $("pdkBtnReopenSettle")?.classList.add("hidden");
     updateButtons();
-    $("pdkTurnStatus").textContent = `正在连接 ${getOppZh()}（${getOppShortTier()}）…`;
+    $("pdkTurnStatus").textContent = `正在连接 ${getOppDisplayName()}…`;
     try {
       const data = await api.newMatch(targetTier);
       if (destroyed || reqId !== matchReqSeq) return;
       isBusy = false;
       applyState(data);
       if (announceSwitch) {
-        showToast(`已切换对手：${activeModel.dex} ${getOppName()} · ${getOppZh()}（${activeModel.tierLabel}）`, false, 2000);
+        showToast(`已切换对手：${activeModel.dex} ${getOppDisplayName()}`, false, 2000);
       }
     } catch (err) {
       if (destroyed || reqId !== matchReqSeq) return;
@@ -1289,7 +1296,7 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
   /**
    * Optimistic instant card play!
    * Cards fly immediately into the player's dedicated play lane at 0 ms,
-   * while a single POST /public/match/{sid}/play fetches Charizard's response.
+   * while a single POST /public/match/{sid}/play fetches the AI opponent's response.
    */
   async function submitMove(passTurn) {
     if (!state || isBusy || state.done || state.current_player !== 0) return;

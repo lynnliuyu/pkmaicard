@@ -1,5 +1,5 @@
 import { CONFIG } from "../config.js";
-import { GAMES, getDefaultModel, renderCrestSvg } from "../core/registry.js";
+import { GAMES, getDefaultModel } from "../core/registry.js";
 
 const PDK_RULES = [
   {
@@ -101,10 +101,16 @@ export function mountRules(container, initialSlug = "paodekuai") {
           `
             : `
             <div class="rules-upcoming">
-              <div style="display:inline-grid;place-items:center;width:56px;height:56px;border-radius:16px;background:${activeGame.accentSoft};margin-bottom:8px;">
-                ${renderCrestSvg(getDefaultModel(activeGame)?.crest, activeGame.accent, 32)}
+              <div class="rules-upcoming-media">
+                <img
+                  src="./${activeGame.art}"
+                  alt="${getDefaultModel(activeGame)?.displayName || activeGame.title}"
+                  width="1024"
+                  height="576"
+                  loading="lazy"
+                />
               </div>
-              <h3>${activeGame.title} · ${getDefaultModel(activeGame)?.codename || ""}</h3>
+              <h3>${activeGame.title} · ${getDefaultModel(activeGame)?.displayName || ""}</h3>
               <p>${activeGame.summary}</p>
               <p style="font-size:12.5px;margin-top:8px;">该玩法目前处于筹备阶段，上线后将在此同步完整规则与在线对战入口。</p>
             </div>

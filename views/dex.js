@@ -1,5 +1,57 @@
 import { CONFIG } from "../config.js";
-import { GAMES, getGameModels, renderCrestSvg } from "../core/registry.js";
+import { GAMES, getGameModels } from "../core/registry.js";
+
+function renderDexCard({ game: g, model: m, isLive }) {
+  const accent = m.accent || g.accent;
+  const href = m.route || g.route;
+  const desc = m.tagline || g.dexSummary || g.summary;
+  const isPdk = g.projectCode === "PDK";
+
+  return `
+    <article class="dex-card${isLive ? " is-live" : ""}">
+      <div class="dex-media">
+        <img
+          class="dex-art"
+          src="./${m.art}"
+          alt="${m.displayName}"
+          width="1024"
+          height="576"
+          loading="lazy"
+        />
+      </div>
+      <div class="dex-body">
+        <div class="dex-meta-row">
+          <div class="dex-id-group">
+            <span class="dex-code">${m.dex}</span>
+            ${
+              isPdk
+                ? `<span class="dex-pdk-chip" title="PKM-AI-PDK">
+                    <img src="./${g.icon}" alt="" width="16" height="16" />
+                    <span>${g.projectCode}</span>
+                  </span>`
+                : `<span class="dex-proj-chip">${g.projectCode}</span>`
+            }
+          </div>
+          <div class="dex-pills">
+            ${m.badge ? `<span class="tier-pill${m.id === "master" ? " master" : " standard"}">${m.badge}</span>` : ""}
+            <span class="status-pill${isLive ? " live" : ""}">${g.statusLabel}</span>
+          </div>
+        </div>
+        <h2>${m.zhName}</h2>
+        <p class="dex-subtitle" style="color:${accent};">${m.codename} · ${m.edition} · ${g.title}（${g.subtitle}）</p>
+        <p class="dex-desc">${desc}</p>
+        <div class="dex-tags">
+          ${g.tags.map((t) => `<span class="dex-tag">${t}</span>`).join("")}
+        </div>
+        ${
+          isLive
+            ? `<a class="dex-action" href="${href}" style="color:${accent};">立即挑战 →</a>`
+            : `<span class="dex-action" style="color:var(--subtle);cursor:default;">筹备中 · 敬请期待</span>`
+        }
+      </div>
+    </article>
+  `;
+}
 
 export function mountDex(container) {
   const entries = GAMES.flatMap((g) =>
@@ -9,6 +61,8 @@ export function mountDex(container) {
       isLive: g.status === "live",
     }))
   );
+  const liveEntries = entries.filter((e) => e.isLive);
+  const upcomingEntries = entries.filter((e) => !e.isLive);
 
   container.innerHTML = `
     <div class="page-shell">
@@ -16,47 +70,18 @@ export function mountDex(container) {
         <span class="kicker">MODEL DEX</span>
         <h1>模型图鉴</h1>
         <p>
-          每一款玩法与档位的在线博弈对手，都以独立编号与代号归档收录，持续开放给玩家实战切磋。
+          每一款玩法以独立进化系入档，按「中文名（英文名 · 版本）」统一编号收录，持续开放给玩家实战切磋。
         </p>
       </section>
 
-      <div class="dex-grid">
-        ${entries
-          .map(({ game: g, model: m, isLive }) => {
-            const crest = m.crest || g.crestType;
-            const accent = m.accent || g.accent;
-            const accentSoft = m.accentSoft || g.accentSoft;
-            const href = m.route || g.route;
-            const desc = m.tagline || g.dexSummary || g.summary;
-            return `
-              <article class="dex-card${isLive ? " is-live" : ""}">
-                <div class="dex-crest" style="background:${accentSoft};">
-                  ${renderCrestSvg(crest, accent, 38)}
-                </div>
-                <div class="dex-body">
-                  <div class="dex-meta-row">
-                    <span class="dex-code">${m.dex}</span>
-                    <div class="dex-pills">
-                      ${m.badge ? `<span class="tier-pill${m.id === "master" ? " master" : " standard"}">${m.badge}</span>` : ""}
-                      <span class="status-pill${isLive ? " live" : ""}">${g.statusLabel}</span>
-                    </div>
-                  </div>
-                  <h2>${m.codename}</h2>
-                  <p class="dex-subtitle">${m.zhName}${m.tierLabel ? ` · ${m.tierLabel}` : ""} · ${g.title}（${g.subtitle}）</p>
-                  <p class="dex-desc">${desc}</p>
-                  <div class="dex-tags">
-                    ${g.tags.map((t) => `<span class="dex-tag">${t}</span>`).join("")}
-                  </div>
-                  ${
-                    isLive
-                      ? `<a class="dex-action" href="${href}" style="color:${accent};">立即挑战 →</a>`
-                      : `<span class="dex-action" style="color:var(--subtle);cursor:default;">筹备中 · 敬请期待</span>`
-                  }
-                </div>
-              </article>
-            `;
-          })
-          .join("")}
+      <div class="section-label section-label-first">在线可挑战 · PKM-AI-PDK（妙蛙进化系）</div>
+      <div class="dex-grid dex-grid-live">
+        ${liveEntries.map(renderDexCard).join("")}
+      </div>
+
+      <div class="section-label">筹备中 · 更多玩法进化系</div>
+      <div class="dex-grid dex-grid-upcoming">
+        ${upcomingEntries.map(renderDexCard).join("")}
       </div>
 
       <section class="contact-banner">

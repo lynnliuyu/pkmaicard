@@ -1,5 +1,5 @@
 import { CONFIG } from "../config.js";
-import { GAMES, getGameModels, renderCrestSvg } from "../core/registry.js";
+import { GAMES, getGameModels } from "../core/registry.js";
 
 export function mountHub(container) {
   const live = GAMES.find((g) => g.slug === "paodekuai") || GAMES[0];
@@ -14,13 +14,26 @@ export function mountHub(container) {
         <span class="kicker">PKMAICARD · ARCADE</span>
         <h1>${CONFIG.siteTag}</h1>
         <p>
-          极简、克制的在线人机对战与博弈算法研习空间。不同棋牌玩法与风格对手在此独立入档，打开即玩，持续上新。
+          极简、克制的在线人机对战与博弈算法研习空间。一项目一进化系独立入档，打开即玩，持续上新。
         </p>
       </section>
 
       <article class="hub-hero-card">
         <div class="hub-hero-copy">
-          <span class="hub-live-pill">${live.statusLabel} · ${standardModel.dex} / ${masterModel.dex} 双档对手</span>
+          <div class="hub-hero-eyebrow">
+            <img
+              class="hub-pdk-icon"
+              src="./${live.icon}"
+              alt="PKM-AI-${live.projectCode}"
+              width="44"
+              height="44"
+            />
+            <div class="hub-eyebrow-meta">
+              <span class="hub-project-code">PKM-AI-${live.projectCode} · ${live.evolutionLine}</span>
+              <span class="hub-live-pill">${live.statusLabel} · ${standardModel.dex} / ${masterModel.dex} 双档对手</span>
+            </div>
+          </div>
+
           <h2>${live.title} · ${masterModel.zhName} / ${standardModel.zhName}</h2>
           <p class="hub-hero-sub">${live.summary}</p>
           <div class="hub-specs">
@@ -28,17 +41,26 @@ export function mountHub(container) {
             ${live.tags.map((t) => `<span class="hub-spec">${t}</span>`).join("")}
           </div>
           <div class="hub-cta-row">
-            <a class="cta-btn" href="${masterModel.route}">挑战 ${masterModel.zhName}（${masterModel.shortLabel || "旗舰"}）→</a>
-            <a class="cta-btn-secondary" href="${standardModel.route}">挑战 ${standardModel.zhName}（${standardModel.shortLabel || "标准"}）</a>
+            <a class="cta-btn" href="${masterModel.route}">挑战 ${masterModel.zhName}（${masterModel.edition}）→</a>
+            <a class="cta-btn-secondary" href="${standardModel.route}">挑战 ${standardModel.zhName}（${standardModel.edition}）</a>
             <a class="cta-btn-ghost" href="#/rules">查看规则</a>
           </div>
         </div>
 
-        <div class="hub-hero-visual" aria-hidden="true">
-          <div class="hub-fan">
-            <div class="hub-fan-card red"><span class="rk">A</span><span class="st">♥</span><span class="pip">♥</span></div>
-            <div class="hub-fan-card red"><span class="rk">A</span><span class="st">♦</span><span class="pip">♦</span></div>
-            <div class="hub-fan-card"><span class="rk">2</span><span class="st">♠</span><span class="pip">♠</span></div>
+        <div class="hub-hero-visual">
+          <div class="hub-hero-art-frame">
+            <img
+              class="hub-hero-art"
+              src="./${masterModel.art}"
+              alt="${masterModel.displayName}"
+              width="1024"
+              height="576"
+              loading="eager"
+            />
+          </div>
+          <div class="hub-hero-caption">
+            <span class="hub-caption-dex">${masterModel.dex}</span>
+            <span>${masterModel.displayName}</span>
           </div>
         </div>
       </article>
@@ -49,18 +71,28 @@ export function mountHub(container) {
           .map(
             (g) => `
             <article class="project-card">
-              <div class="project-card-top">
-                <div class="crest-box" style="background:${g.accentSoft};">
-                  ${renderCrestSvg(g.crestType, g.accent, 26)}
-                </div>
-                <span class="status-pill">${g.statusLabel}</span>
+              <div class="project-media">
+                <img
+                  class="project-art"
+                  src="./${g.art}"
+                  alt="${g.displayName}"
+                  width="1024"
+                  height="576"
+                  loading="lazy"
+                />
               </div>
-              <h3>${g.title}</h3>
-              <p class="project-sub">${g.dexId} ${g.codename} · ${g.cnName}</p>
-              <p class="project-desc">${g.summary}</p>
-              <div class="project-foot">
-                <span>${g.formatTag} · ${g.subtitle}</span>
-                <a href="#/dex" style="color:${g.accent};font-weight:650;">图鉴 ›</a>
+              <div class="project-body">
+                <div class="project-card-top">
+                  <span class="project-code">${g.projectCode} · ${g.dexId}</span>
+                  <span class="status-pill">${g.statusLabel}</span>
+                </div>
+                <h3>${g.title}</h3>
+                <p class="project-sub" style="color:${g.accent};">${g.displayName}</p>
+                <p class="project-desc">${g.summary}</p>
+                <div class="project-foot">
+                  <span>${g.formatTag} · ${g.subtitle}</span>
+                  <a href="#/dex" style="color:${g.accent};font-weight:650;">图鉴 ›</a>
+                </div>
               </div>
             </article>
           `
