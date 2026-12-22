@@ -684,15 +684,19 @@ code {
   background: #fdfcf7;
   border: 1px solid rgba(0, 0, 0, 0.16);
   border-radius: 8px;
-  margin-left: -16px;
+  margin-left: -14px;
   padding: 4px 5px;
   color: #1a2120;
   font-weight: 700;
   font-size: 13px;
   line-height: 1.05;
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.18s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   user-select: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  text-align: left;
+  font-family: var(--font-sans);
 }
 
 .playing-card:first-child {
@@ -700,17 +704,129 @@ code {
 }
 
 .playing-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-9px);
+}
+
+.playing-card.selected {
+  transform: translateY(-16px);
+  border: 2px solid #f0c969;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.36);
+  background: #fffdf3;
 }
 
 .playing-card.red {
   color: #b83a2d;
 }
 
+.playing-card.static-card {
+  cursor: default;
+  width: 38px;
+  height: 54px;
+  margin-left: -10px;
+  font-size: 12px;
+}
+
+.playing-card.static-card:first-child {
+  margin-left: 0;
+}
+
+.playing-card.static-card:hover {
+  transform: none;
+}
+
 .playing-card span {
   display: block;
   font-size: 11px;
   margin-top: 2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.arena-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.score-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #f5e6c5;
+  white-space: nowrap;
+}
+
+.table-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pill-alert {
+  background: #b9382c;
+  color: #fff;
+  font-weight: 700;
+}
+
+.trick-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  min-height: 10px;
+  margin: 10px 0 6px;
+}
+
+.arena-feedback {
+  margin: 8px auto 10px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  max-width: 50ch;
+  font-size: 12.5px;
+  background: rgba(185, 56, 44, 0.34);
+  border: 1px solid rgba(255, 165, 150, 0.45);
+  color: #ffe8e4;
+}
+
+.arena-feedback.ok {
+  background: rgba(47, 158, 98, 0.28);
+  border-color: rgba(132, 224, 174, 0.45);
+  color: #e6fff0;
+}
+
+.play-controls {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mini-log {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-log span {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  color: rgba(245, 242, 233, 0.78);
 }
 
 .arena-info {

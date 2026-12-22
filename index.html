@@ -272,39 +272,63 @@
             <div class="arena-top-bar">
               <div>
                 <span class="seat-label">AI 对手 · <strong>Charizard-XL（喷火龙 · XL）</strong></span>
-                <span class="seat-sub" id="arena-mode-note">仅作算法学习体验 · 不涉任何资金往来</span>
+                <span class="seat-sub" id="arena-mode-note">仅作算法学习体验 · 2 人 16 张 · 必须管 / 报单必大</span>
               </div>
-              <button class="btn btn-small btn-ghost" id="btn-check-api" type="button">
-                检测 API 状态
-              </button>
+              <div class="arena-top-actions">
+                <span class="score-pill" id="arena-scoreboard">第 0/18 局 · 我 0 : 0 AI</span>
+                <button class="btn btn-small btn-ghost" id="btn-new-match" type="button">
+                  开始挑战
+                </button>
+              </div>
             </div>
 
             <div class="table-felt">
               <div class="opponent-zone">
-                <div class="card-backs" aria-hidden="true">
+                <div class="card-backs" id="ai-card-backs" aria-hidden="true">
                   <span></span><span></span><span></span><span></span><span></span>
                 </div>
-                <div class="table-pill">剩余手牌：示例预览</div>
+                <div class="table-pill-row">
+                  <div class="table-pill" id="ai-count-pill">AI 剩余：—</div>
+                  <div class="table-pill pill-alert hidden" id="opp-single-pill">对手报单！</div>
+                  <div class="table-pill" id="bomb-score-pill">炸弹分：我 0 / AI 0</div>
+                </div>
               </div>
 
               <div class="center-zone" id="arena-center-msg">
-                <p class="center-title" id="arena-title">公开体验通道接入中</p>
+                <p class="center-title" id="arena-title">点击「开始挑战」直接对战 Charizard-XL</p>
                 <p class="center-desc" id="arena-desc">
-                  当前仓库已托管于 GitHub Pages。独立 HTTPS 体验域名配置完成后，访客可直接在此免费与
-                  <strong>Charizard-XL</strong> 切磋并复盘对局。
+                  点击下方手牌选中 / 取消，支持单张、对子、顺子、连对、三带二、飞机、四带三与炸弹。
+                  所有推理都在云端完成，绝不向浏览器暴露模型权重与内部评分。
                 </p>
-                <div class="center-actions">
-                  <a class="btn btn-primary btn-small" href="https://t.me/pkmaicard" target="_blank" rel="noopener noreferrer">
-                    TG @pkmaicard 预约内测 ↗
-                  </a>
-                  <button class="btn btn-secondary btn-small" id="btn-demo-deal" type="button">
-                    预览发牌动效（静态演示）
+                <div class="trick-cards" id="trick-cards" aria-live="polite"></div>
+                <p class="arena-feedback hidden" id="arena-feedback" role="alert"></p>
+                <div class="center-actions" id="arena-center-actions">
+                  <button class="btn btn-primary btn-small" id="btn-start-inline" type="button">
+                    开始挑战 Charizard-XL
+                  </button>
+                  <button class="btn btn-secondary btn-small" id="btn-check-api" type="button">
+                    检测 API 连通
                   </button>
                 </div>
               </div>
 
               <div class="player-zone">
-                <div class="hand-preview" id="hand-preview" aria-label="手牌示例预览"></div>
+                <div class="hand-preview" id="hand-preview" aria-label="我的手牌"></div>
+                <div class="play-controls hidden" id="play-controls">
+                  <button class="btn btn-primary btn-small" id="btn-play-cards" type="button" disabled>
+                    出牌（已选 0 张）
+                  </button>
+                  <button class="btn btn-ghost btn-small" id="btn-clear-sel" type="button">
+                    重选
+                  </button>
+                  <button class="btn btn-secondary btn-small" id="btn-pass-turn" type="button">
+                    要不起
+                  </button>
+                  <button class="btn btn-primary btn-small hidden" id="btn-next-round" type="button">
+                    下一局 →
+                  </button>
+                </div>
+                <div class="mini-log hidden" id="arena-history" aria-label="近期出牌记录"></div>
               </div>
             </div>
           </div>
