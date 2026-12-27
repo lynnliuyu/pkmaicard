@@ -86,4 +86,20 @@ export const api = {
       10000
     );
   },
+  pdk3pNew() {
+    return request("POST", "/public/pdk3p/new", {});
+  },
+  pdk3pState(sessionId) {
+    return request("GET", `/public/pdk3p/state/${encodeURIComponent(sessionId)}`, undefined, 10000);
+  },
+  pdk3pPlay(sessionId, cardIds, passTurn = false) {
+    return request("POST", "/public/pdk3p/play", {
+      session_id: sessionId,
+      card_ids: Array.isArray(cardIds) ? cardIds : [],
+      pass_turn: Boolean(passTurn),
+    });
+  },
+  pdk3pNextRound(sessionId) {
+    return request("POST", "/public/pdk3p/next_round", { session_id: sessionId });
+  },
 };
