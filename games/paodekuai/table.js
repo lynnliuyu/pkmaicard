@@ -1,3 +1,4 @@
+import { CONFIG } from "../../config.js";
 import { api } from "../../core/api.js";
 import { getGameBySlug, getGameModels, getModelByTier } from "../../core/registry.js";
 import { sound } from "../../core/sound.js";
@@ -290,6 +291,15 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
                   <button class="abtn abtn-soft" id="pdkBtnRestartSettle" type="button">新开一场</button>
                   <button class="abtn abtn-primary" id="pdkBtnNextRound" type="button">下一局</button>
                 </div>
+
+                <div class="settlement-promo">
+                  <span>想体验更完整的桌面实时分析与 3人/长沙麻将内测？</span>
+                  <div class="settlement-promo-links">
+                    <a href="#/download">下载客户端</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG ${CONFIG.telegramHandle} ↗</a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -352,6 +362,12 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
 
           <div class="side-foot">
             <div class="shortcuts">Enter 出牌 · H 提示 · P 要不起 · Esc / 右键清空</div>
+            <div class="side-promo">
+              <span>桌面端 · 3人/麻将：</span>
+              <a href="#/download">下载客户端</a>
+              <span aria-hidden="true">·</span>
+              <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">TG ${CONFIG.telegramHandle} ↗</a>
+            </div>
           </div>
         </aside>
       </div>

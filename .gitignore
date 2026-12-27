@@ -3,6 +3,9 @@ Thumbs.db
 *.pt
 *.pth
 *.onnx
+*.exe
+*.msi
+*.dmg
 *.sqlite*
 *.db
 .env*

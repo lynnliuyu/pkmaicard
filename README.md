@@ -1,82 +1,101 @@
 <div align="center">
 
+<img src="./assets/art/pkm-ai-pdk-icon.png" alt="pkmaicard logo" width="84" height="84" />
+
 # pkmaicard · AI棋牌研习社
 
-**面向不完全信息棋牌博弈的极简在线人机对战与多项目研习空间**
+**不完全信息棋牌博弈 AI 研习 · 在线人机挑战 · 牌局复盘分析与本地对练工具**
 
-[![在线对战](https://img.shields.io/badge/在线挑战-pkmaicard.top-164034?style=flat-square)](https://pkmaicard.top/)
-[![Telegram](https://img.shields.io/badge/Telegram-@pkmaicard-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pkmaicard)
+*Imperfect-Information Card & Mahjong Game AI Research — Web Challenge Arena & Local Replay Analysis Desktop Suite*
+
+[![在线挑战](https://img.shields.io/badge/在线挑战-pkmaicard.top-164034?style=flat-square)](https://pkmaicard.top/)
+[![客户端下载](https://img.shields.io/badge/桌面客户端-Releases_v1.1.11-0f7653?style=flat-square&logo=github)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.11)
+[![Telegram 社群](https://img.shields.io/badge/Telegram-@pkmaicard-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pkmaicard)
 [![License](https://img.shields.io/badge/Frontend_License-MIT-66736e?style=flat-square)](./LICENSE)
 
-[立即在线对战](https://pkmaicard.top/) · [项目大厅](https://pkmaicard.top/#/hub) · [模型图鉴](https://pkmaicard.top/#/dex) · [规则说明](https://pkmaicard.top/#/rules)
+[立即在线对战](https://pkmaicard.top/) · [客户端下载](https://pkmaicard.top/#/download) · [项目大厅](https://pkmaicard.top/#/hub) · [模型图鉴](https://pkmaicard.top/#/dex) · [加入 TG `@pkmaicard`](https://t.me/pkmaicard)
 
 </div>
 
 ---
 
-## 简介
+## 桌面端界面实拍 · Visual Showcase
 
-**pkmaicard（AI棋牌研习社）** 是一个以极简设计呈现的模块化在线人机博弈平台。采用原生 ES Modules 零构建架构，打开 [**pkmaicard.top**](https://pkmaicard.top/) 即可直接进入全屏深绿牌桌，完成一整场 **18 局** 2 人 16 张跑得快人机对决。
+### PKM-AI-PDK（2人 & 3人跑得快 AI 桌面复盘工具 · `v1.1.11`）
 
-- **零延迟本地选牌校验**：内置纯 JS 规则引擎，点选、横划连选、双击快出、右键清空与 `H` 提示全部毫秒级本地响应
-- **双轨出牌与整场复盘**：独立展示对手与我方出牌区，右侧实时绘制 18 局累计净分曲线，点击任意已完局可打开逐步复盘弹窗
-- **多项目可扩展架构**：通过注册表与 Hash 路由组织多个棋牌项目，后续新增玩法只需扩展 `games/<slug>/` 模块
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/showcase/pdk-2p-ui.png" alt="PKM-AI-PDK 2人单挑界面" />
+      <br />
+      <sub><strong>2人单挑 · <code>PDK2P-Zero v3-Cal</code></strong>（16 张盲底牌概率矩阵 + 预期净分实时对比）</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/showcase/pdk-3p-ui.png" alt="PKM-AI-PDK 3人牌桌界面" />
+      <br />
+      <sub><strong>3人牌桌 · <code>PDK3P-Zero v2</code></strong>（48 张零盲精确记牌带 + 报单防单与潜炸预警）</sub>
+    </td>
+  </tr>
+</table>
 
----
+### PKM-AI-CSMJ（长沙麻将 AI 桌面复盘工具 · 内测版）
 
-## 目录结构
-
-```text
-.
-├── index.html                  # 极简应用入口外壳与品牌图标
-├── config.js                   # 站点公开配置
-├── main.js                     # 顶栏、项目切换器与路由启动
-├── assets/
-│   └── art/                    # 各项目角色主题插画与图标资源
-├── styles/
-│   ├── tokens.css              # 设计令牌与色彩体系
-│   ├── shell.css               # 顶栏、大厅、图鉴、规则与页脚样式
-│   └── arena.css               # 沉浸牌桌、双轨出牌区、曲线侧栏与复盘弹窗
-├── core/
-│   ├── registry.js             # 多项目注册表（一项目一进化系）与几何徽章
-│   ├── router.js               # Hash 路由（#/play/paodekuai、#/hub、#/dex、#/rules）
-│   ├── api.js                  # 云端对局接口封装
-│   └── sound.js                # 轻量 WebAudio 合成音效（支持静音）
-├── games/
-│   └── paodekuai/
-│       ├── rules.js            # 跑得快纯规则与合法出牌引擎（零依赖）
-│       └── table.js            # 18 局对战台、乐观出牌与逐步复盘
-└── views/
-    ├── hub.js                  # 多项目大厅
-    ├── dex.js                  # 模型图鉴
-    └── rules.js                # 多项目分标签规则与合作联系
-```
+<div align="center">
+  <img src="./assets/showcase/csmj-ui.png" alt="PKM-AI-CSMJ 长沙麻将桌面分析界面" width="76%" />
+  <br />
+  <sub><strong>长沙麻将 · <code>CSMJ-Zero v2</code></strong>（纯零先验强化学习 · 毫秒级 258 将听牌向听分析、起手胡/海底捞/扎鸟策略与三家危险张评估）</sub>
+</div>
 
 ---
 
-## 项目与模型图鉴
+## 产品与网页挑战状态总览
 
-采用 **一项目一进化系** 的统一命名规则（`中文名（英文名 · 版本）`），持续迭代并开放体验：
+采用「**一项目一进化系**」统一编号体系，覆盖网页端零安装人机挑战与 Windows 本地桌面复盘分析工具：
 
-| 编号 | 名称（英文 · 版本） | 项目 | 所属进化系 | 对局玩法 | 当前状态 |
-|---|---|---|---|---|---|
-| `#001` | **妙蛙种子（Bulbasaur · 标准版）** | `PDK` | 妙蛙进化系 | 2 人 16 张经典跑得快 | **在线可挑战** |
-| `#003` | **妙蛙花（Venusaur · 旗舰版）** | `PDK` | 妙蛙进化系 | 2 人 16 张经典跑得快 | **在线可挑战** |
-| `#006` | **喷火龙（Charizard · 筹备中）** | `DDZ` | 小火龙进化系 | 斗地主 · 三人协同对抗 | 筹备中 |
-| `#094` | **耿鬼（Gengar · 筹备中）** | `DZPK` | 耿鬼进化系 | 德州扑克 · 风格化博弈 | 筹备中 |
-| `#448` | **路卡利欧（Lucario · 筹备中）** | `XQ` | 路卡利欧进化系 | 象棋残局 · 经典演练 | 筹备中 |
-
----
-
-## 私人开发及商业合作
-
-欢迎棋牌 AI 博弈算法定制、私人开发、在线对战体验共建及各类技术与商业合作交流：
-
-- **Telegram**：[@pkmaicard](https://t.me/pkmaicard)（私人开发及商业合作）
+| 项目 | 进化系编号 | 核心博弈引擎 | 网页在线挑战 | 桌面端获取方式 |
+|---|---|---|---|---|
+| **2人跑得快（16 张）** | `#001 妙蛙种子` / `#003 妙蛙花` | `PDK2P-Zero v3-Cal` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/paodekuai) | [GitHub Releases (`v1.1.11`)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.11) / [国内高速镜像](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe) |
+| **3人跑得快（48 张零盲）** | `#002 妙蛙草（Ivysaur）` | `PDK3P-Zero v2` | 即将开放 · [预告入口](https://pkmaicard.top/#/play/paodekuai-3p) | **已实装于 `PKM-AI-PDK v1.1.11`** · [前往下载](https://pkmaicard.top/#/download) |
+| **长沙麻将（108 张）** | `#009 水箭龟（Blastoise）` | `CSMJ-Zero v2` | 即将开放 · [预告入口](https://pkmaicard.top/#/play/changsha-mahjong) | **内测中** · [加入 TG `@pkmaicard` 领取内测安装包与体验卡密](https://t.me/pkmaicard) |
+| **斗地主 / 德州扑克 / 象棋** | `#006` / `#094` / `#448` | 规划研发中 | 筹备中 · [查看图鉴](https://pkmaicard.top/#/dex) | 持续演进中 |
 
 ---
 
-## 本地预览
+## 核心技术亮点
+
+- **纯神经网络零先验自博弈**：核心模型均基于大规模强化学习自博弈演进上亿局，不依赖人工规则硬编码，涌现残局牌权控制、拆炸权衡、报单防单与麻将攻守平衡直觉。
+- **超轻量 `11.1 MB` INT8 毫秒推理**：经过量化压缩与算子融合，普通轻薄本 CPU 即可实现 **3–24 ms** 级本地离线策略推演与 Top-3 候选胜率拆解。
+- **残局精算与价值校准**：`PDK2P-Zero v3-Cal` 在 16 张盲底牌不完全信息场景下融合概率分布估计与残局价值校准；`CSMJ-Zero v2` 完整建模长沙麻将起手胡、258 将、海底捞、扎鸟番型期望与危险张风险。
+- **原生 ES Modules 零构建网页牌桌**：前端纯原生 JS 模块化架构，0 ms 本地合法出牌校验、双轨出牌区、18 局累计净分曲线与逐手复盘回放。
+
+---
+
+## 立即开始 · 3 步快速体验
+
+1. **在线挑战 AI**：打开 [**pkmaicard.top**](https://pkmaicard.top/)，无需登录即可直接与旗舰引擎 `PDK2P-Zero v3-Cal` 完成完整 18 局人机对决并逐手复盘。
+2. **下载桌面复盘工具**：前往 [**客户端下载页**](https://pkmaicard.top/#/download) 或 [**GitHub Releases (`pdk-v1.1.11`)**](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.11) 获取 `PKM-AI-PDK-Setup-1.1.11.exe`（Windows x64）：
+   - GitHub 直链：`PKM-AI-PDK-Setup-1.1.11.exe`（见 [Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.11)）
+   - 国内高速镜像：[PKM-AI-PDK-Setup-latest.exe](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe)
+   - SHA-256：`a0bda92422318e236d86ddfd85c73d2703d1d517489e56b5e0d7eefc1cf291a9`
+3. **加入 Telegram 社区 [`@pkmaicard`](https://t.me/pkmaicard)**：
+   - 免费领取 **桌面端体验卡密**
+   - 获取 **长沙麻将 `PKM-AI-CSMJ` 内测安装包** 与抢先公测资格
+   - 反馈复盘建议、交流博弈算法，或洽谈 **专属棋牌 AI 定制开发与商业合作**
+
+---
+
+## English Summary
+
+**pkmaicard** is an imperfect-information game AI research showcase, minimalist web human-vs-AI arena ([pkmaicard.top](https://pkmaicard.top/)), and local desktop replay-analysis suite built for card and mahjong strategy study:
+
+- **2-Player Paodekuai (`PDK2P-Zero v3-Cal`)**: Live in-browser 18-round arena with 0 ms local move validation, cumulative score sparkline, step-by-step replay, and calibrated endgame policy.
+- **3-Player Paodekuai (`PDK3P-Zero v2`)**: Zero-blind 48-card tracking & multi-player Nash-style strategy engine, shipped inside **PKM-AI-PDK `v1.1.11`** (Windows x64, `11.1 MB` INT8 millisecond local inference). Web arena coming soon.
+- **Changsha Mahjong (`CSMJ-Zero v2`)**: Pure zero-prior RL engine supporting 258-pair validation, opening hands (*Qishou Hu*), *Haidi Lao*, *Zhaniao* EV, and discard-danger analysis. Currently in closed desktop beta via Telegram.
+- **Download & Community**: Grab the Windows x64 client from [GitHub Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.11) or join [**Telegram `@pkmaicard`**](https://t.me/pkmaicard) for free trial keys, Changsha Mahjong beta builds, and custom game-AI collaboration.
+
+---
+
+## 本地前端预览
 
 ```bash
 git clone https://github.com/lynnliuyu/pkmaicard.git
@@ -86,8 +105,8 @@ python3 -m http.server 8080
 
 ---
 
-## 免责声明
+## 合规与免责声明
 
-1. 本项目仅用于 **AI 博弈算法学习、研究展示与人机对战体验**，不涉及任何真钱交易、充值或赌博功能。
-2. 本项目为非官方爱好者研习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 无任何关联或背书关系。
-3. 本仓库公开的静态前端源码遵循 [MIT License](./LICENSE)。
+1. 本项目与桌面端工具仅定位于 **不完全信息棋牌博弈 AI 算法研习、牌局复盘分析与本地人机对练**，不涉及任何资金交易、充值或博彩功能。
+2. 本仓库仅公开静态前端展示与网页对战外壳源码（遵循 [MIT License](./LICENSE)），核心训练代码与模型权重未公开。
+3. 本项目为非官方爱好者研习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 无任何关联或背书关系。

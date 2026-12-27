@@ -12,6 +12,7 @@ import { sound } from "./core/sound.js";
 import { mountHub } from "./views/hub.js";
 import { mountDex } from "./views/dex.js";
 import { mountRules } from "./views/rules.js";
+import { mountDownload } from "./views/download.js";
 
 const appEl = document.getElementById("app");
 let cleanupActiveView = null;
@@ -47,6 +48,51 @@ function speakerIcon(muted) {
     <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
     <path d="M18.8 5.2a9.5 9.5 0 0 1 0 13.6"></path>
   </svg>`;
+}
+
+/**
+ * Reserved view for #/play/paodekuai-3p and #/play/changsha-mahjong before Phase 2/3 web tables drop in.
+ */
+function mountReservedPlay(container, game) {
+  const is3p = game.slug === "paodekuai-3p";
+  const primary = getDefaultModel(game);
+  container.innerHTML = `
+    <div class="page-shell">
+      <div class="reserved-stage">
+        <div class="reserved-stage-copy">
+          <span class="kicker">${game.projectCode} · ${primary?.dex || ""} ${primary?.codename?.toUpperCase() || ""}</span>
+          <h1>${game.title} · 网页在线挑战即将开放</h1>
+          <p class="reserved-stage-lead">${game.summary}</p>
+          <div class="reserved-tags">
+            <span class="status-pill ${is3p ? "live" : "beta"}">${game.shortStatusLabel}</span>
+            ${game.tags.map((t) => `<span class="dex-tag">${t}</span>`).join("")}
+          </div>
+          <div class="reserved-actions">
+            ${
+              is3p
+                ? `<a class="dl-btn dl-btn-primary" href="#/download">前往下载桌面端（v1.1.11）</a>
+                   <a class="dl-btn dl-btn-secondary" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 催更 / 领体验卡密 ↗</a>`
+                : `<a class="dl-btn dl-btn-csmj" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG ${CONFIG.telegramHandle} 领取长沙麻将内测包 ↗</a>
+                   <a class="dl-btn dl-btn-secondary" href="#/download">查看桌面端详情</a>`
+            }
+            <a class="dl-btn dl-btn-ghost-light" href="#/play/paodekuai">先玩 2人跑得快网页版 →</a>
+          </div>
+        </div>
+        <div class="reserved-stage-visual">
+          <div class="dl-screen-frame">
+            <img
+              class="dl-screen-img"
+              src="./${game.art}"
+              alt="${game.displayName} 桌面端界面预览"
+              width="1560"
+              height="1120"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  return () => {};
 }
 
 function renderShell() {
@@ -99,6 +145,22 @@ function renderShell() {
                 const iconHtml = g.icon
                   ? `<img class="switcher-item-img" src="./${g.icon}" alt="" width="28" height="28" />`
                   : `<span class="switcher-item-crest" style="background:${g.accentSoft};">${renderCrestSvg(primary?.crest, g.accent, 18)}</span>`;
+                const badgeCls =
+                  g.status === "live"
+                    ? " live"
+                    : g.clientStatus === "live"
+                      ? " live"
+                      : g.clientStatus === "beta"
+                        ? " beta"
+                        : "";
+                const badgeText =
+                  g.status === "live"
+                    ? "在线"
+                    : g.clientStatus === "live"
+                      ? "桌面端"
+                      : g.clientStatus === "beta"
+                        ? "内测"
+                        : "规划";
                 return `
                   <button type="button" class="switcher-item" data-switch-slug="${g.slug}" role="menuitem">
                     <div class="switcher-item-lead">
@@ -108,7 +170,7 @@ function renderShell() {
                         <span class="switcher-item-sub">${itemSub}</span>
                       </div>
                     </div>
-                    <span class="switcher-badge${g.status === "live" ? " live" : ""}">${g.status === "live" ? "在线" : "筹备"}</span>
+                    <span class="switcher-badge${badgeCls}">${badgeText}</span>
                   </button>
                 `;
               }).join("")}
@@ -118,6 +180,10 @@ function renderShell() {
 
         <nav class="topnav" aria-label="主导航">
           <a href="#/play/${defaultGame.slug}" data-nav="play">对战台</a>
+          <a href="#/download" data-nav="download" class="nav-download">
+            <span class="nav-dl-dot" aria-hidden="true"></span>
+            <span>客户端下载</span>
+          </a>
           <a href="#/hub" data-nav="hub">大厅</a>
           <a href="#/dex" data-nav="dex">图鉴</a>
           <a href="#/rules" data-nav="rules">规则</a>
@@ -138,10 +204,10 @@ function renderShell() {
             href="${CONFIG.telegramUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            title="私人开发及商业合作 · TG ${CONFIG.telegramHandle}"
+            title="加入 TG 群 ${CONFIG.telegramHandle} · 领体验卡密与内测包"
           >
-            <span class="tg-pill-long">私人开发及商业合作 · TG ${CONFIG.telegramHandle} ↗</span>
-            <span class="tg-pill-short">TG 合作 ↗</span>
+            <span class="tg-pill-long">加入 TG 群 ${CONFIG.telegramHandle} ↗</span>
+            <span class="tg-pill-short">TG ${CONFIG.telegramHandle} ↗</span>
           </a>
         </div>
       </div>
@@ -149,6 +215,7 @@ function renderShell() {
 
     <nav class="mobile-nav" aria-label="移动端导航">
       <a href="#/play/${defaultGame.slug}" data-nav="play">对战台</a>
+      <a href="#/download" data-nav="download" class="nav-download">客户端下载</a>
       <a href="#/hub" data-nav="hub">大厅</a>
       <a href="#/dex" data-nav="dex">图鉴</a>
       <a href="#/rules" data-nav="rules">规则</a>
@@ -159,10 +226,11 @@ function renderShell() {
     <footer class="footer" id="globalFooter">
       <div class="footer-inner">
         <div class="footer-left">
-          <strong>${CONFIG.siteTitle}</strong> · 仅用于 AI 博弈算法学习与人机对战体验交流，不涉及任何资金交易或赌博功能；非官方研习项目，与 Nintendo / The Pokémon Company 无关。
+          <strong>${CONFIG.siteTitle}</strong> · 仅用于不完全信息棋牌 AI 博弈算法研习、牌局复盘分析与人机对练体验，不涉及任何资金交易或博彩功能；非官方研习项目，与 Nintendo / The Pokémon Company 无关。
         </div>
         <div class="footer-right">
-          <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">私人开发及商业合作 · TG ${CONFIG.telegramHandle} ↗</a>
+          <a href="#/download">客户端下载</a>
+          <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG 群 ${CONFIG.telegramHandle} ↗</a>
           <a href="${CONFIG.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
@@ -201,7 +269,7 @@ function renderShell() {
       const g = getGameBySlug(slug);
       closeMenu();
       if (!g) return;
-      if (g.status === "live") {
+      if (g.status === "live" || g.clientStatus === "live" || g.clientStatus === "beta") {
         navigate(`#/play/${g.slug}`);
       } else {
         const primary = getDefaultModel(g);
@@ -226,7 +294,10 @@ function updateActiveNav(route) {
   updateSwitcherLabel(activeGame, activeModel);
 
   document.querySelectorAll("[data-switch-slug]").forEach((btn) => {
-    btn.classList.toggle("active", route.view === "play" && btn.dataset.switchSlug === activeGame?.slug);
+    btn.classList.toggle(
+      "active",
+      route.view === "play" && btn.dataset.switchSlug === activeGame?.slug
+    );
   });
 
   const footer = document.getElementById("globalFooter");
@@ -245,6 +316,10 @@ async function handleRoute(route) {
   updateActiveNav(route);
   window.scrollTo({ top: 0, behavior: "instant" });
 
+  if (route.view === "download") {
+    cleanupActiveView = mountDownload(root, { showToast });
+    return;
+  }
   if (route.view === "hub") {
     cleanupActiveView = mountHub(root);
     return;
@@ -259,8 +334,16 @@ async function handleRoute(route) {
   }
 
   const game = getGameBySlug(route.slug) || getGameBySlug(CONFIG.defaultGame);
-  if (!game || game.status !== "live" || !game.loader) {
+  if (!game) {
     cleanupActiveView = mountHub(root);
+    return;
+  }
+  if (game.status !== "live" || !game.loader) {
+    if (game.clientStatus === "live" || game.clientStatus === "beta") {
+      cleanupActiveView = mountReservedPlay(root, game);
+    } else {
+      cleanupActiveView = mountHub(root);
+    }
     return;
   }
 

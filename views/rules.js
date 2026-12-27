@@ -34,12 +34,138 @@ const PDK_RULES = [
   },
 ];
 
+const PDK3P_RULES = [
+  {
+    num: "01",
+    title: "48 张零盲牌 · 三人各 16 张",
+    body: "去除 3 张 2 与 1 张 A（保留黑桃 2 与三张 A），48 张全部分发给三名玩家，无暗底牌，结合记牌可精确追踪全桌外牌。",
+  },
+  {
+    num: "02",
+    title: "三方轮转 · 有牌必管",
+    body: "首局黑桃 3 先出，按逆时针轮转出牌；下家报单时上家出单张须顶出手中最大单牌，兼顾压制与防单协同。",
+  },
+  {
+    num: "03",
+    title: "炸弹实时结算（+20 / -10 / -10）",
+    body: "炸弹压制全场后当回合生效，压制方得两家各 10 分；PDK3P-Zero v2 引擎会同步评估外牌潜炸风险与拆炸时机。",
+  },
+];
+
+const CSMJ_RULES = [
+  {
+    num: "01",
+    title: "108 张万筒条 · 258 作将",
+    body: "不含风箭花牌，共 108 张。平胡须以 2、5、8 任意一对作将；清一色、碰碰胡、七对、将一色等大胡不受 258 将限制。",
+  },
+  {
+    num: "02",
+    title: "长沙特色起手胡",
+    body: "发牌后即刻判定大四喜、板板胡、缺一色、六六顺等特色起手番型，CSMJ-Zero v2 在起手与中盘策略间动态平衡收益。",
+  },
+  {
+    num: "03",
+    title: "海底捞 · 扎鸟与碰杠策略",
+    body: "完整覆盖杠后开花、海底捞月、1/5/9 扎鸟番数期望以及吃碰杠防守选择，桌面端实时展示危险张与向听数。",
+  },
+];
+
 export function mountRules(container, initialSlug = "paodekuai") {
   let activeSlug = GAMES.some((g) => g.slug === initialSlug) ? initialSlug : "paodekuai";
 
+  function renderGameRuleContent(activeGame) {
+    if (activeGame.slug === "paodekuai") {
+      return `
+        <div class="rules-grid">
+          ${PDK_RULES.map(
+            (r) => `
+              <article class="rule-card">
+                <div class="rule-num">${r.num}</div>
+                <h3>${r.title}</h3>
+                <p>${r.body}</p>
+              </article>
+            `
+          ).join("")}
+        </div>
+
+        <div class="rules-table-wrap">
+          <table class="rules-table">
+            <thead>
+              <tr>
+                <th>牌型</th>
+                <th>说明</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>单张 / 对子</strong></td><td>任意 1 张；3–A 相同 2 张</td><td>2 仅可单出，不参与连牌</td></tr>
+              <tr><td><strong>顺子</strong></td><td>5 张及以上连续单牌（3–A）</td><td>压牌须同长度且首牌更大</td></tr>
+              <tr><td><strong>连对</strong></td><td>2 组及以上连续对子（3–A）</td><td>如 3344、JJQQKK</td></tr>
+              <tr><td><strong>三带二</strong></td><td>三张同点 + 任意两张散牌</td><td>最后一手可 3+0 / 3+1 甩尾</td></tr>
+              <tr><td><strong>飞机</strong></td><td>2 组及以上连续三张 + 翼牌</td><td>最后一手少翼可甩尾出完</td></tr>
+              <tr><td><strong>四带三</strong></td><td>四张同点 + 任意三张散牌</td><td>最后一手可 4+1 / 4+2 甩尾</td></tr>
+              <tr><td><strong>炸弹</strong></td><td>3–K 四张同点，或三张 A</td><td>三 A 为最大炸弹；裸四张恒为炸弹</td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    if (activeGame.slug === "paodekuai-3p" || activeGame.slug === "changsha-mahjong") {
+      const list = activeGame.slug === "paodekuai-3p" ? PDK3P_RULES : CSMJ_RULES;
+      const is3p = activeGame.slug === "paodekuai-3p";
+      return `
+        <div class="rules-grid">
+          ${list
+            .map(
+              (r) => `
+              <article class="rule-card">
+                <div class="rule-num">${r.num}</div>
+                <h3>${r.title}</h3>
+                <p>${r.body}</p>
+              </article>
+            `
+            )
+            .join("")}
+        </div>
+        <div class="rules-desktop-note">
+          <div>
+            <strong>${activeGame.title} · ${activeGame.shortStatusLabel}</strong>
+            <p>${activeGame.summary}</p>
+          </div>
+          <div class="rules-desktop-actions">
+            ${
+              is3p
+                ? `<a class="card-btn card-btn-primary" href="#/download">下载桌面端体验</a>
+                   <a class="card-btn card-btn-outline" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领卡密 ↗</a>`
+                : `<a class="card-btn card-btn-blue" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领内测包 ↗</a>
+                   <a class="card-btn card-btn-outline" href="#/download">查看桌面端介绍</a>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="rules-upcoming">
+        <div class="rules-upcoming-media">
+          <img
+            src="./${activeGame.art}"
+            alt="${getDefaultModel(activeGame)?.displayName || activeGame.title}"
+            width="1024"
+            height="576"
+            loading="lazy"
+          />
+        </div>
+        <h3>${activeGame.title} · ${getDefaultModel(activeGame)?.displayName || ""}</h3>
+        <p>${activeGame.summary}</p>
+        <p style="font-size:12.5px;margin-top:8px;">该玩法目前处于规划阶段，上线后将在此同步完整规则与在线对战入口。</p>
+      </div>
+    `;
+  }
+
   function render() {
     const activeGame = GAMES.find((g) => g.slug === activeSlug) || GAMES[0];
-    const isPdk = activeGame.slug === "paodekuai";
 
     container.innerHTML = `
       <div class="page-shell">
@@ -58,80 +184,31 @@ export function mountRules(container, initialSlug = "paodekuai") {
                 role="tab"
                 aria-selected="${g.slug === activeSlug}"
                 data-slug="${g.slug}"
-              >${g.title}${g.status === "live" ? "" : " · 筹备中"}</button>
+              >${g.shortTitle}${g.status === "live" ? "" : ` · ${g.shortStatusLabel || g.statusLabel}`}</button>
             `
           ).join("")}
         </div>
 
-        ${
-          isPdk
-            ? `
-            <div class="rules-grid">
-              ${PDK_RULES.map(
-                (r) => `
-                  <article class="rule-card">
-                    <div class="rule-num">${r.num}</div>
-                    <h3>${r.title}</h3>
-                    <p>${r.body}</p>
-                  </article>
-                `
-              ).join("")}
-            </div>
-
-            <div class="rules-table-wrap">
-              <table class="rules-table">
-                <thead>
-                  <tr>
-                    <th>牌型</th>
-                    <th>说明</th>
-                    <th>备注</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr><td><strong>单张 / 对子</strong></td><td>任意 1 张；3–A 相同 2 张</td><td>2 仅可单出，不参与连牌</td></tr>
-                  <tr><td><strong>顺子</strong></td><td>5 张及以上连续单牌（3–A）</td><td>压牌须同长度且首牌更大</td></tr>
-                  <tr><td><strong>连对</strong></td><td>2 组及以上连续对子（3–A）</td><td>如 3344、JJQQKK</td></tr>
-                  <tr><td><strong>三带二</strong></td><td>三张同点 + 任意两张散牌</td><td>最后一手可 3+0 / 3+1 甩尾</td></tr>
-                  <tr><td><strong>飞机</strong></td><td>2 组及以上连续三张 + 翼牌</td><td>最后一手少翼可甩尾出完</td></tr>
-                  <tr><td><strong>四带三</strong></td><td>四张同点 + 任意三张散牌</td><td>最后一手可 4+1 / 4+2 甩尾</td></tr>
-                  <tr><td><strong>炸弹</strong></td><td>3–K 四张同点，或三张 A</td><td>三 A 为最大炸弹；裸四张恒为炸弹</td></tr>
-                </tbody>
-              </table>
-            </div>
-          `
-            : `
-            <div class="rules-upcoming">
-              <div class="rules-upcoming-media">
-                <img
-                  src="./${activeGame.art}"
-                  alt="${getDefaultModel(activeGame)?.displayName || activeGame.title}"
-                  width="1024"
-                  height="576"
-                  loading="lazy"
-                />
-              </div>
-              <h3>${activeGame.title} · ${getDefaultModel(activeGame)?.displayName || ""}</h3>
-              <p>${activeGame.summary}</p>
-              <p style="font-size:12.5px;margin-top:8px;">该玩法目前处于筹备阶段，上线后将在此同步完整规则与在线对战入口。</p>
-            </div>
-          `
-        }
+        ${renderGameRuleContent(activeGame)}
 
         <section class="contact-banner">
           <div>
-            <h3>私人开发及商业合作 · TG ${CONFIG.telegramHandle}</h3>
+            <h3>官方社群与私人开发合作 · TG ${CONFIG.telegramHandle}</h3>
             <p>
-              欢迎棋牌 AI 博弈定制、私人开发、技术交流与各类商业合作，点击右侧前往 Telegram 直接联系。
+              进群领取免费体验卡密与长沙麻将内测包，亦欢迎棋牌 AI 博弈算法定制、技术交流与商业合作。
             </p>
           </div>
-          <a class="tg-cta-btn" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">
-            联系 ${CONFIG.telegramHandle} ↗
-          </a>
+          <div class="contact-banner-actions">
+            <a class="tg-cta-btn-ghost" href="#/download">客户端下载</a>
+            <a class="tg-cta-btn" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">
+              加入 TG ${CONFIG.telegramHandle} ↗
+            </a>
+          </div>
         </section>
 
         <div class="disclaimer-box">
           <strong>免责声明：</strong>
-          pkmaicard · AI棋牌研习社仅用于 AI 博弈算法学习、研究展示与人机对战体验交流，不涉及任何真钱交易、充值或赌博功能。本项目为非官方爱好者研习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 无任何关联或背书关系。
+          pkmaicard · AI棋牌研习社仅用于不完全信息棋牌 AI 博弈算法研习、牌局复盘分析与人机对练体验，不涉及任何真钱交易、充值或博彩功能。本项目为非官方爱好者研习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 无任何关联或背书关系。
         </div>
       </div>
     `;

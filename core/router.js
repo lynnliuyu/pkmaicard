@@ -2,7 +2,8 @@ import { CONFIG } from "../config.js";
 
 /**
  * Lightweight hash router supporting:
- *   #/play/<slug>  (default: #/play/paodekuai)
+ *   #/play/<slug>  (default: #/play/paodekuai; reserved: paodekuai-3p, changsha-mahjong)
+ *   #/download
  *   #/hub
  *   #/dex
  *   #/rules
@@ -29,6 +30,9 @@ export function parseRoute(hashStr = window.location.hash) {
     const slug = (parts[1] || CONFIG.defaultGame).toLowerCase();
     const suffix = queryPart ? `?${queryPart}` : "";
     return { view: "play", slug, tier, query, raw: `#/play/${slug}${suffix}` };
+  }
+  if (head === "download" || head === "client" || head === "desktop") {
+    return { view: "download", slug: null, tier: null, query, raw: "#/download" };
   }
   if (head === "hub" || head === "lobby") {
     return { view: "hub", slug: null, tier: null, query, raw: "#/hub" };
