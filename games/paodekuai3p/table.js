@@ -312,8 +312,8 @@ export function mount(container, { showToast } = {}) {
                   </div>
 
                   <div class="p3-settle-promo">
-                    <a class="p3-promo-btn" href="#/download">下载 PKM-AI-PDK 桌面端</a>
-                    <a class="p3-promo-btn is-tg" href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
+                    <a class="p3-promo-btn" href="#/download">微乐跑得快桌面端下载</a>
+                    <a class="p3-promo-btn is-tg" href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">🧪 进群领激活码 · 测 3 轮送天数 ↗</a>
                   </div>
                 </div>
               </div>
@@ -368,9 +368,9 @@ export function mount(container, { showToast } = {}) {
           <div class="p3-side-foot">
             <div class="p3-shortcuts">Enter 出牌 · H 提示 · P 要不起 · Esc 重选</div>
             <div class="p3-side-links">
-              <a href="#/download">下载桌面端</a>
+              <a href="#/download">桌面端下载</a>
               <span aria-hidden="true">·</span>
-              <a href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
+              <a href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">🧪 TG 群领激活码 ↗</a>
             </div>
           </div>
         </aside>

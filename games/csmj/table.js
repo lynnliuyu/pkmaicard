@@ -325,7 +325,7 @@ export function mount(container, { showToast } = {}) {
                 <div class="cm-waits-strip hidden" id="cmWaitsBar" aria-label="听牌提示"></div>
 
                 <div class="cm-south-right">
-                  <span class="cm-tap-hint" id="cmTapHint">点选立牌再点打出 · 双击快打</span>
+                  <span class="cm-tap-hint" id="cmTapHint">点选立牌再点打出 · 双击快打 · <a href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">🧪 进群领 JJ麻将/长沙麻将内测端与激活码 ↗</a></span>
                   <div class="cm-feed-pills" id="cmFeed"></div>
                 </div>
               </div>
@@ -380,7 +380,7 @@ export function mount(container, { showToast } = {}) {
 
               <div class="cm-modal-promo">
                 <a class="cm-promo-tg" href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">
-                  加入 TG 交流群领长沙麻将内测桌面端 ↗
+                  🧪 寻找测试员：进 TG 交流群领 JJ麻将 / 长沙麻将内测端与激活码，完成 3 轮测试送使用天数 ↗
                 </a>
               </div>
             </div>

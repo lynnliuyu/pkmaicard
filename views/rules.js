@@ -193,13 +193,12 @@ export function mountRules(container, initialSlug = "paodekuai") {
 
         <section class="contact-banner">
           <div>
-            <h3>官方交流群与私人开发合作</h3>
+            <h3>🧪 寻找测试员：进 TG 交流群领激活码</h3>
             <p>
-              进 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">TG 交流群</a> 领取免费体验卡密与长沙麻将内测包；棋牌 AI 博弈算法定制与商业合作请联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>。
+              进 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">TG 交流群</a> 领取 <strong>微乐跑得快</strong>（2人/3人）测试激活码与 <strong>JJ麻将 / 长沙麻将</strong> 内测客户端，完成 3 轮测试后免费赠送使用天数。
             </p>
           </div>
           <div class="contact-banner-actions">
-            <a class="tg-cta-btn-ghost" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
             <a class="tg-cta-btn" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
               加入 TG 交流群 ↗
             </a>
@@ -208,7 +207,7 @@ export function mountRules(container, initialSlug = "paodekuai") {
 
         <div class="disclaimer-box">
           <strong>免责声明：</strong>
-          pkmaicard · AI棋牌研习社仅用于不完全信息棋牌 AI 博弈算法研习、牌局复盘分析与人机对练体验，不涉及任何真钱交易、充值或博彩功能。本项目为非官方爱好者研习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 无任何关联或背书关系。
+          仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的游戏名称与商标归原权利人所有，如有侵权请联系删除（请进 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">TG 交流群</a> 或联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">${CONFIG.telegramHandle}</a>，核实后第一时间删除处理）。本项目为非官方研习项目，与 Nintendo / Game Freak / Creatures Inc. / The Pokémon Company 及各棋牌平台无关。
         </div>
       </div>
     `;

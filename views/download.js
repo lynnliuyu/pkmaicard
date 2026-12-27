@@ -23,28 +23,28 @@ export function mountDownload(container, { showToast } = {}) {
     <div class="page-shell dl-page">
       <section class="dl-hero">
         <div class="dl-hero-copy">
-          <span class="kicker">PKM-AI DESKTOP SUITE · WINDOWS X64</span>
-          <h1>桌面端牌局复盘分析与人机对练工具</h1>
+          <span class="kicker">PKM-AI DESKTOP · WINDOWS X64</span>
+          <h1>棋牌 AI 研究项目 · 网页体验与桌面端</h1>
           <p>
-            面向不完全信息棋牌博弈研习打造。纯本地轻量化神经网络推理，提供毫秒级候选策略拆解、精确记牌矩阵与多玩法复盘演练体验。
+            支持<strong>微乐跑得快（2人跑得快 / 3人跑得快）</strong>与<strong>JJ麻将（长沙麻将）</strong>。纯本地轻量化神经网络推理与纯屏幕视觉识别（不修改内存），提供毫秒级候选策略拆解与精确记牌矩阵。
           </p>
         </div>
 
         <div class="dl-steps" aria-label="三步快速上手路径">
           <a class="dl-step-card is-link" href="#/play/paodekuai">
             <span class="dl-step-num">STEP 01</span>
-            <strong>在线挑战 AI 牌桌</strong>
-            <span>零安装直接进入网页对战台，体验 PDK2P-Zero v3-Cal 完整 18 局博弈。</span>
+            <strong>网页体验 AI 牌桌</strong>
+            <span>零安装直接体验 2人跑得快、3人跑得快与长沙麻将网页版。</span>
           </a>
           <a class="dl-step-card is-link" href="#pdk-client-card">
             <span class="dl-step-num">STEP 02</span>
-            <strong>下载桌面端复盘对练</strong>
-            <span>安装 Windows 客户端，完整体验 2人 &amp; 3人跑得快实时分析与记牌矩阵。</span>
+            <strong>下载桌面端（Windows）</strong>
+            <span>适配微乐跑得快（2人/3人），纯屏幕视觉识别，本地毫秒推理。</span>
           </a>
           <a class="dl-step-card is-link is-tg" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
-            <span class="dl-step-num">STEP 03</span>
-            <strong>加入 TG 交流群 ↗</strong>
-            <span>免费领取体验卡密、获取长沙麻将内测安装包与新版本优先通知。</span>
+            <span class="dl-step-num">STEP 03 · 招募测试员</span>
+            <strong>🧪 进 TG 交流群领激活码 ↗</strong>
+            <span>完成 3 轮测试免费赠送使用天数！群内可领微乐跑得快测试激活码与 JJ麻将 / 长沙麻将内测客户端。</span>
           </a>
         </div>
       </section>
@@ -97,7 +97,7 @@ export function mountDownload(container, { showToast } = {}) {
               </div>
             </div>
             <p class="dl-card-lead">
-              一套桌面工具同时覆盖 <strong>2人 16 张</strong> 与 <strong>3人 48 张</strong> 双玩法，纯本地神经网络离线推演，适合高强度复盘研习与人机对练。
+              适配<strong>微乐跑得快</strong>，一套桌面端同时覆盖 <strong>2人跑得快（16 张）</strong>与<strong>3人跑得快（48 张）</strong>双玩法，纯屏幕视觉识别、本地神经网络离线推演。
             </p>
           </div>
 
@@ -173,8 +173,8 @@ export function mountDownload(container, { showToast } = {}) {
             rel="noopener noreferrer"
           >
             <div class="dl-tg-strip-text">
-              <strong>免费体验卡密 / 使用答疑 / 问题反馈</strong>
-              <span>加入官方 Telegram 交流群，获取激活指引与版本更新</span>
+              <strong>🧪 寻找测试员：进群领微乐跑得快激活码</strong>
+              <span>完成 3 轮测试后免费赠送使用天数，问题反馈与版本更新均在群内同步</span>
             </div>
             <span class="dl-tg-strip-cta">加入 TG 交流群 ↗</span>
           </a>
@@ -217,7 +217,7 @@ export function mountDownload(container, { showToast } = {}) {
               </div>
             </div>
             <p class="dl-card-lead">
-              专为湖南长沙麻将规则训练的新一代神经网络博弈分析工具，聚焦攻守平衡、复杂番型评估与残局海底捞推理。
+              适配<strong>JJ麻将（长沙麻将）</strong>规则训练的新一代棋牌AI研究桌面端，聚焦攻守平衡、复杂番型评估与残局海底捞推理，纯屏幕视觉识别不修改内存。
             </p>
           </div>
 
@@ -259,21 +259,22 @@ export function mountDownload(container, { showToast } = {}) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>加入 TG 交流群领取长沙麻将内测安装包与体验卡密</span>
+              <span>🧪 进 TG 交流群领 JJ麻将 / 长沙麻将内测客户端</span>
               <span aria-hidden="true">↗</span>
             </a>
             <p class="dl-csmj-note">
-              内测版本暂不开放公开匿名下载，进群即可获取最新内测包、体验卡密并参与三期网页挑战公测。
+              寻找测试员：进群领取激活码与内测客户端，完成 3 轮测试后免费赠送使用天数。
             </p>
           </div>
         </div>
       </article>
 
       <div class="disclaimer-box">
-        <strong>使用与研习说明：</strong>
-        PKM-AI 桌面系列定位于不完全信息棋牌博弈 AI 算法研习、牌局复盘分析与本地人机对练工具，所有推理均在本地完成，不涉及任何资金交易或博彩功能；日常交流与领取卡密请前往
-        <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">TG 交流群</a>；私人开发与商业合作联系 Telegram
-        <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">${CONFIG.telegramHandle}</a>。
+        <strong>免责声明：</strong>
+        仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的游戏名称与商标归原权利人所有，如有侵权请联系删除（请进
+        <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">TG 交流群</a>
+        或联系
+        <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">${CONFIG.telegramHandle}</a>，核实后第一时间删除处理）。
       </div>
     </div>
   `;

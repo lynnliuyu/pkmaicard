@@ -293,11 +293,11 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
                 </div>
 
                 <div class="settlement-promo">
-                  <span>想体验更完整的桌面实时分析与 3人/长沙麻将内测？</span>
+                  <span>🧪 寻找测试员：进 TG 交流群领激活码，完成 3 轮测试免费送使用天数</span>
                   <div class="settlement-promo-links">
-                    <a href="#/download">下载客户端</a>
+                    <a href="#/download">桌面端下载</a>
                     <span aria-hidden="true">·</span>
-                    <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
+                    <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">领微乐跑得快激活码 / 麻将内测 ↗</a>
                   </div>
                 </div>
               </div>
@@ -363,10 +363,10 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
           <div class="side-foot">
             <div class="shortcuts">Enter 出牌 · H 提示 · P 要不起 · Esc / 右键清空</div>
             <div class="side-promo">
-              <span>桌面端 · 3人/麻将：</span>
-              <a href="#/download">下载客户端</a>
+              <span>🧪 招募测试员（微乐/JJ麻将）：</span>
+              <a href="#/download">桌面端</a>
               <span aria-hidden="true">·</span>
-              <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 群 ↗</a>
+              <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">TG 群领激活码 ↗</a>
             </div>
           </div>
         </aside>

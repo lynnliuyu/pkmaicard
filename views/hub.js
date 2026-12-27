@@ -20,7 +20,7 @@ export function mountHub(container) {
         <span class="kicker">PKMAICARD · ARCADE &amp; LAB</span>
         <h1>${CONFIG.siteTag}</h1>
         <p>
-          极简、克制的不完全信息棋牌博弈研习空间。一项目一进化系独立入档，网页端即开即战，桌面端解锁多玩法深度复盘与对练分析。
+          <strong>棋牌 AI 研究项目｜支持微乐跑得快（2人跑得快 / 3人跑得快）与 JJ麻将（长沙麻将）</strong>。一项目一进化系独立入档，提供网页体验与桌面端。
         </p>
       </section>
 
@@ -153,13 +153,12 @@ export function mountHub(container) {
 
       <section class="contact-banner">
         <div>
-          <h3>体验卡密领取 · 内测社群与私人定制</h3>
+          <h3>🧪 寻找测试员：进群领激活码，完成 3 轮测试免费赠送使用天数</h3>
           <p>
-            加入 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Telegram 交流群</a> 领取跑得快免费体验卡密与长沙麻将内测包；专属棋牌 AI 定制、私有部署及商业合作请联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>。
+            加入 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">TG 交流群</a> 即可领取 <strong>微乐跑得快</strong>（2人/3人）测试激活码与 <strong>JJ麻将 / 长沙麻将</strong> 内测客户端，交流棋牌AI博弈算法研究与测试反馈。
           </p>
         </div>
         <div class="contact-banner-actions">
-          <a class="tg-cta-btn-ghost" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
           <a class="tg-cta-btn" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
             加入 TG 交流群 ↗
           </a>

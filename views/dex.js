@@ -92,7 +92,7 @@ export function mountDex(container) {
         <span class="kicker">MODEL DEX</span>
         <h1>模型图鉴</h1>
         <p>
-          每一款玩法以独立进化系入档，按「中文名（英文名 · 版本）」统一编号收录。覆盖网页在线挑战与 Windows 桌面复盘工具全线引擎。
+          每一款玩法以独立进化系入档，按「中文名（英文名 · 版本）」统一编号收录。覆盖网页体验与 Windows 桌面端全线棋牌AI引擎。
         </p>
       </section>
 
@@ -117,13 +117,12 @@ export function mountDex(container) {
 
       <section class="contact-banner">
         <div>
-          <h3>免费体验卡密与专属算法定制</h3>
+          <h3>🧪 寻找测试员：进 TG 交流群领激活码</h3>
           <p>
-            加入 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Telegram 交流群</a> 领取桌面端体验卡密与长沙麻将内测包；探讨专属棋牌规则 AI 研发合作请联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>。
+            加入 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">TG 交流群</a> 领取 <strong>微乐跑得快</strong> 测试激活码与 <strong>JJ麻将 / 长沙麻将</strong> 内测客户端，完成 3 轮测试后免费赠送使用天数。
           </p>
         </div>
         <div class="contact-banner-actions">
-          <a class="tg-cta-btn-ghost" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
           <a class="tg-cta-btn" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
             加入 TG 交流群 ↗
           </a>

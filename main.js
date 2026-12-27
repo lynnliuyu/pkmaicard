@@ -226,12 +226,11 @@ function renderShell() {
     <footer class="footer" id="globalFooter">
       <div class="footer-inner">
         <div class="footer-left">
-          <strong>${CONFIG.siteTitle}</strong> · 仅用于不完全信息棋牌 AI 博弈算法研习、牌局复盘分析与人机对练体验，不涉及任何资金交易或博彩功能；非官方研习项目，与 Nintendo / The Pokémon Company 无关。
+          <strong>${CONFIG.siteTitle}</strong> · 仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的游戏名称与商标归原权利人所有，如有侵权请联系删除（请进 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">TG 交流群</a> 或联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>，核实后第一时间删除处理）。
         </div>
         <div class="footer-right">
-          <a href="#/download">客户端下载</a>
-          <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
-          <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
+          <a href="#/download">桌面端下载</a>
+          <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">🧪 领激活码 · TG 交流群 ↗</a>
           <a href="${CONFIG.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
