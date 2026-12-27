@@ -3,26 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>pkmaicard · 棋牌AI研究项目｜微乐跑得快（2人/3人）与 JJ麻将（长沙麻将）</title>
+  <title>pkmaicard · 轻量级棋牌AI桌面客户端｜微乐跑得快（2人/3人）与 JJ麻将（长沙麻将）</title>
   <link rel="icon" type="image/png" href="./assets/art/favicon-192.png" />
   <link rel="apple-touch-icon" href="./assets/art/favicon-192.png" />
   <meta
     name="description"
-    content="pkmaicard 棋牌AI研究项目 — 支持微乐跑得快（2人跑得快 / 3人跑得快）与 JJ麻将（长沙麻将），提供网页体验与桌面端。进 TG 交流群领取激活码参与测试，完成 3 轮测试免费赠送使用天数。"
+    content="pkmaicard 轻量级棋牌AI桌面客户端官网 — 支持微乐跑得快（2人/3人）与 JJ麻将（长沙麻将），零先验自博弈神经网络引擎，纯本地视觉识别不修改内存。寻找测试员：进 TG 交流群领取激活码，完成 3 轮测试后免费送天数。"
   />
   <meta
     name="keywords"
-    content="棋牌AI,微乐跑得快,JJ麻将,长沙麻将,2人跑得快,3人跑得快,pkmaicard,棋牌AI研究,博弈算法"
+    content="棋牌AI,微乐跑得快,2人跑得快,3人跑得快,JJ麻将,长沙麻将,棋牌AI桌面客户端,pkmaicard,博弈算法"
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="pkmaicard · 轻量级棋牌AI桌面客户端" />
+  <meta
+    property="og:description"
+    content="支持微乐跑得快（2人/3人）与 JJ麻将（长沙麻将），零先验自博弈神经网络引擎，纯屏幕视觉识别不修改内存。进 TG 交流群领激活码，完成 3 轮测试免费送天数。"
+  />
+  <meta property="og:url" content="https://pkmaicard.top/" />
   <link rel="stylesheet" href="./styles/tokens.css" />
-  <link rel="stylesheet" href="./styles/shell.css" />
-  <link rel="stylesheet" href="./styles/arena.css" />
-  <link rel="stylesheet" href="./styles/pdk3p.css" />
-  <link rel="stylesheet" href="./styles/csmj.css" />
+  <link rel="stylesheet" href="./styles/landing.css" />
 </head>
 <body>
-  <div class="app-root" id="app"></div>
+  <div class="site-root" id="app"></div>
   <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="界面高清预览">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <figure class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="关闭预览">✕</button>
+      <img id="lightboxImg" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
   <script type="module" src="./main.js"></script>
 </body>
 </html>
