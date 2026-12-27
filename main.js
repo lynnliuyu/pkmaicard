@@ -71,8 +71,8 @@ function mountReservedPlay(container, game) {
             ${
               is3p
                 ? `<a class="dl-btn dl-btn-primary" href="#/download">前往下载桌面端（v1.1.13）</a>
-                   <a class="dl-btn dl-btn-secondary" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 催更 / 领体验卡密 ↗</a>`
-                : `<a class="dl-btn dl-btn-csmj" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG ${CONFIG.telegramHandle} 领取长沙麻将内测包 ↗</a>
+                   <a class="dl-btn dl-btn-secondary" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">进 TG 交流群催更 / 领体验卡密 ↗</a>`
+                : `<a class="dl-btn dl-btn-csmj" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 交流群领取长沙麻将内测包 ↗</a>
                    <a class="dl-btn dl-btn-secondary" href="#/download">查看桌面端详情</a>`
             }
             <a class="dl-btn dl-btn-ghost-light" href="#/play/paodekuai">先玩 2人跑得快网页版 →</a>
@@ -201,13 +201,13 @@ function renderShell() {
 
           <a
             class="tg-pill"
-            href="${CONFIG.telegramUrl}"
+            href="${CONFIG.telegramGroupUrl}"
             target="_blank"
             rel="noopener noreferrer"
-            title="加入 TG 群 ${CONFIG.telegramHandle} · 领体验卡密与内测包"
+            title="加入 TG 交流群 · 领体验卡密与内测包"
           >
-            <span class="tg-pill-long">加入 TG 群 ${CONFIG.telegramHandle} ↗</span>
-            <span class="tg-pill-short">TG ${CONFIG.telegramHandle} ↗</span>
+            <span class="tg-pill-long">加入 TG 交流群 ↗</span>
+            <span class="tg-pill-short">TG 群 ↗</span>
           </a>
         </div>
       </div>
@@ -230,7 +230,8 @@ function renderShell() {
         </div>
         <div class="footer-right">
           <a href="#/download">客户端下载</a>
-          <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG 群 ${CONFIG.telegramHandle} ↗</a>
+          <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
+          <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
           <a href="${CONFIG.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>

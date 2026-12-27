@@ -41,9 +41,9 @@ export function mountDownload(container, { showToast } = {}) {
             <strong>下载桌面端复盘对练</strong>
             <span>安装 Windows 客户端，完整体验 2人 &amp; 3人跑得快实时分析与记牌矩阵。</span>
           </a>
-          <a class="dl-step-card is-link is-tg" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">
+          <a class="dl-step-card is-link is-tg" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
             <span class="dl-step-num">STEP 03</span>
-            <strong>加入 TG ${CONFIG.telegramHandle} ↗</strong>
+            <strong>加入 TG 交流群 ↗</strong>
             <span>免费领取体验卡密、获取长沙麻将内测安装包与新版本优先通知。</span>
           </a>
         </div>
@@ -168,15 +168,15 @@ export function mountDownload(container, { showToast } = {}) {
 
           <a
             class="dl-tg-strip"
-            href="${CONFIG.telegramUrl}"
+            href="${CONFIG.telegramGroupUrl}"
             target="_blank"
             rel="noopener noreferrer"
           >
             <div class="dl-tg-strip-text">
               <strong>免费体验卡密 / 使用答疑 / 问题反馈</strong>
-              <span>加入官方社区 Telegram ${CONFIG.telegramHandle}，获取激活指引与版本更新</span>
+              <span>加入官方 Telegram 交流群，获取激活指引与版本更新</span>
             </div>
-            <span class="dl-tg-strip-cta">加入 TG ${CONFIG.telegramHandle} ↗</span>
+            <span class="dl-tg-strip-cta">加入 TG 交流群 ↗</span>
           </a>
         </div>
       </article>
@@ -255,11 +255,11 @@ export function mountDownload(container, { showToast } = {}) {
           <div class="dl-csmj-cta-wrap">
             <a
               class="dl-btn dl-btn-csmj"
-              href="${CONFIG.telegramUrl}"
+              href="${CONFIG.telegramGroupUrl}"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span>加入 TG ${CONFIG.telegramHandle} 领取长沙麻将内测安装包与体验卡密</span>
+              <span>加入 TG 交流群领取长沙麻将内测安装包与体验卡密</span>
               <span aria-hidden="true">↗</span>
             </a>
             <p class="dl-csmj-note">
@@ -271,9 +271,9 @@ export function mountDownload(container, { showToast } = {}) {
 
       <div class="disclaimer-box">
         <strong>使用与研习说明：</strong>
-        PKM-AI 桌面系列定位于不完全信息棋牌博弈 AI 算法研习、牌局复盘分析与本地人机对练工具，所有推理均在本地完成，不涉及任何资金交易或博彩功能；支持专属棋牌规则 AI 定制与技术交流，欢迎前往 Telegram
-        <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">${CONFIG.telegramHandle}</a>
-        联系。
+        PKM-AI 桌面系列定位于不完全信息棋牌博弈 AI 算法研习、牌局复盘分析与本地人机对练工具，所有推理均在本地完成，不涉及任何资金交易或博彩功能；日常交流与领取卡密请前往
+        <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">TG 交流群</a>；私人开发与商业合作联系 Telegram
+        <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--felt-hi);font-weight:650;">${CONFIG.telegramHandle}</a>。
       </div>
     </div>
   `;

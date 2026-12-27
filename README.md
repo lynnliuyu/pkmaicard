@@ -10,10 +10,11 @@
 
 [![在线挑战](https://img.shields.io/badge/在线挑战-pkmaicard.top-164034?style=flat-square)](https://pkmaicard.top/)
 [![客户端下载](https://img.shields.io/badge/桌面客户端-Releases_v1.1.13-0f7653?style=flat-square&logo=github)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13)
-[![Telegram 社群](https://img.shields.io/badge/Telegram-@pkmaicard-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pkmaicard)
+[![TG 交流群](https://img.shields.io/badge/TG_交流群-立即加入-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/+KNSvbGetYqNiYmVl)
+[![Telegram 商务](https://img.shields.io/badge/商务联系-@pkmaicard-1a73e8?style=flat-square&logo=telegram&logoColor=white)](https://t.me/pkmaicard)
 [![License](https://img.shields.io/badge/Frontend_License-MIT-66736e?style=flat-square)](./LICENSE)
 
-[立即在线对战](https://pkmaicard.top/) · [客户端下载](https://pkmaicard.top/#/download) · [项目大厅](https://pkmaicard.top/#/hub) · [模型图鉴](https://pkmaicard.top/#/dex) · [加入 TG `@pkmaicard`](https://t.me/pkmaicard)
+[立即在线对战](https://pkmaicard.top/) · [客户端下载](https://pkmaicard.top/#/download) · [项目大厅](https://pkmaicard.top/#/hub) · [模型图鉴](https://pkmaicard.top/#/dex) · [加入 TG 交流群](https://t.me/+KNSvbGetYqNiYmVl) · [商务联系 `@pkmaicard`](https://t.me/pkmaicard)
 
 </div>
 
@@ -56,7 +57,7 @@
 |---|---|---|---|---|
 | **2人跑得快（16 张）** | `#001 妙蛙种子` / `#003 妙蛙花` | `PDK2P-Zero v3-Cal` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/paodekuai) | [GitHub Releases (`v1.1.13`)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13) / [国内高速镜像](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe) |
 | **3人跑得快（48 张零盲）** | `#002 妙蛙草（Ivysaur）` | `PDK3P-Zero v2` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/paodekuai-3p) | **已实装于 `PKM-AI-PDK v1.1.13`** · [前往下载](https://pkmaicard.top/#/download) |
-| **长沙麻将（108 张）** | `#009 水箭龟（Blastoise）` | `CSMJ-Zero v2` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/changsha-mahjong) | **内测中** · [加入 TG `@pkmaicard` 领取内测安装包与体验卡密](https://t.me/pkmaicard) |
+| **长沙麻将（108 张）** | `#009 水箭龟（Blastoise）` | `CSMJ-Zero v2` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/changsha-mahjong) | **内测中** · [加入 TG 交流群领取内测安装包与体验卡密](https://t.me/+KNSvbGetYqNiYmVl) |
 | **斗地主 / 德州扑克 / 象棋** | `#006` / `#094` / `#448` | 规划研发中 | 筹备中 · [查看图鉴](https://pkmaicard.top/#/dex) | 持续演进中 |
 
 ---
@@ -77,10 +78,10 @@
    - GitHub 直链：`PKM-AI-PDK-Setup-1.1.13.exe`（见 [Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13)）
    - 国内高速镜像：[PKM-AI-PDK-Setup-latest.exe](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe)
    - SHA-256：`94261d93addfec02143839ecc09c9237b3487ed81a77968ef7fae93fd00a6d8b`
-3. **加入 Telegram 社区 [`@pkmaicard`](https://t.me/pkmaicard)**：
+3. **加入 [Telegram 交流群](https://t.me/+KNSvbGetYqNiYmVl)**：
    - 免费领取 **桌面端体验卡密**
    - 获取 **长沙麻将 `PKM-AI-CSMJ` 内测安装包** 与抢先公测资格
-   - 反馈复盘建议、交流博弈算法，或洽谈 **专属棋牌 AI 定制开发与商业合作**
+   - 牌局复盘与博弈算法交流（**专属棋牌 AI 定制开发与商务合作**请联系个人号 [`@pkmaicard`](https://t.me/pkmaicard)）
 
 ---
 
@@ -91,7 +92,7 @@
 - **2-Player Paodekuai (`PDK2P-Zero v3-Cal`)**: Live in-browser 18-round arena with 0 ms local move validation, cumulative score sparkline, step-by-step replay, and calibrated endgame policy.
 - **3-Player Paodekuai (`PDK3P-Zero v2`)**: Live in-browser 3-player arena with zero-blind 48-card tracking & multi-player Nash-style strategy engine, also shipped inside **PKM-AI-PDK `v1.1.13`** (Windows x64, `11.1 MB` INT8 millisecond local inference).
 - **Changsha Mahjong (`CSMJ-Zero v2`)**: Live in-browser 4-player arena powered by pure-Rust `csmj_rs` and zero-prior RL (`CSMJ-Zero v2`), supporting 258-pair validation, opening hands (*Qishou Hu*), *Haidi Lao*, *Zhaniao* EV, and discard-danger analysis. Desktop client in closed beta via Telegram.
-- **Download & Community**: Grab the Windows x64 client from [GitHub Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13) or join [**Telegram `@pkmaicard`**](https://t.me/pkmaicard) for free trial keys, Changsha Mahjong beta builds, and custom game-AI collaboration.
+- **Download & Community**: Grab the Windows x64 client from [GitHub Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13), join the [**Telegram Group**](https://t.me/+KNSvbGetYqNiYmVl) for free trial keys and Changsha Mahjong beta builds, or contact [**`@pkmaicard`**](https://t.me/pkmaicard) for custom game-AI collaboration.
 
 ---
 

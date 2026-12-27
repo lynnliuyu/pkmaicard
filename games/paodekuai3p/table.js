@@ -166,7 +166,7 @@ export function mount(container, { showToast } = {}) {
           </div>
           <div class="pdk3p-modal-cta">
             <a class="pdk3p-cta-link" href="#/download">下载 PKM-AI-PDK 桌面端</a>
-            <a class="pdk3p-cta-link tg" href="${esc(CONFIG.telegramUrl)}" target="_blank" rel="noopener noreferrer">加入 TG ${esc(CONFIG.telegramHandle)} ↗</a>
+            <a class="pdk3p-cta-link tg" href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
           </div>
         </div>
       </div>

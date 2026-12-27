@@ -18,11 +18,11 @@ function renderDexCard({ game: g, model: m, isLive, isDesktopReady }) {
   } else if (isDesktopReady && g.slug === "paodekuai-3p") {
     actionHtml = `<div class="dex-action-row">
       <a class="dex-action" href="#/download" style="color:${accent};">下载桌面端体验 →</a>
-      <a class="dex-action-sub" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">TG 催更/领卡密 ↗</a>
+      <a class="dex-action-sub" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">TG 群催更/领卡密 ↗</a>
     </div>`;
   } else if (isDesktopReady && g.slug === "changsha-mahjong") {
     actionHtml = `<div class="dex-action-row">
-      <a class="dex-action" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:${accent};">进 TG 领内测包 ↗</a>
+      <a class="dex-action" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:${accent};">进 TG 交流群领内测包 ↗</a>
       <a class="dex-action-sub" href="#/download">查看详情</a>
     </div>`;
   }
@@ -119,13 +119,13 @@ export function mountDex(container) {
         <div>
           <h3>免费体验卡密与专属算法定制</h3>
           <p>
-            加入 Telegram ${CONFIG.telegramHandle} 领取桌面端体验卡密与长沙麻将内测包，或探讨专属棋牌规则 AI 研发合作。
+            加入 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Telegram 交流群</a> 领取桌面端体验卡密与长沙麻将内测包；探讨专属棋牌规则 AI 研发合作请联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>。
           </p>
         </div>
         <div class="contact-banner-actions">
-          <a class="tg-cta-btn-ghost" href="#/download">客户端下载</a>
-          <a class="tg-cta-btn" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">
-            TG ${CONFIG.telegramHandle} ↗
+          <a class="tg-cta-btn-ghost" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
+          <a class="tg-cta-btn" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
+            加入 TG 交流群 ↗
           </a>
         </div>
       </section>

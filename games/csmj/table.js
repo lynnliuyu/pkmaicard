@@ -190,7 +190,7 @@ export function mount(container, { showToast } = {}) {
             <button type="button" class="pdk3p-btn" style="flex:1;color:#164034;border-color:#c6d8d1;background:#fff;" id="cmModalNewBtn">重开新局</button>
           </div>
           <div class="pdk3p-modal-cta" style="margin-top:10px;">
-            <a class="pdk3p-cta-link tg" style="grid-column:1 / -1;" href="${esc(CONFIG.telegramUrl)}" target="_blank" rel="noopener noreferrer">想体验实时桌面辅助？进 TG ${esc(CONFIG.telegramHandle)} 领长沙麻将内测包 ↗</a>
+            <a class="pdk3p-cta-link tg" style="grid-column:1 / -1;" href="${esc(CONFIG.telegramGroupUrl)}" target="_blank" rel="noopener noreferrer">想体验实时桌面辅助？进 TG 交流群领长沙麻将内测包 ↗</a>
           </div>
         </div>
       </div>

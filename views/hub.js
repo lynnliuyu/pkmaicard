@@ -102,7 +102,7 @@ export function mountHub(container) {
                       ? `<a class="card-btn card-btn-primary" href="${g.route}">立即在线挑战 →</a>
                          <a class="card-btn card-btn-outline" href="#/download">下载桌面端体验</a>`
                       : `<a class="card-btn card-btn-blue" href="${g.route}">立即在线挑战 →</a>
-                         <a class="card-btn card-btn-outline" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领内测包 ↗</a>`
+                         <a class="card-btn card-btn-outline" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">进 TG 交流群领内测包 ↗</a>`
                   }
                 </div>
                 <div class="project-foot">
@@ -155,13 +155,13 @@ export function mountHub(container) {
         <div>
           <h3>体验卡密领取 · 内测社群与私人定制</h3>
           <p>
-            加入 Telegram ${CONFIG.telegramHandle} 领取跑得快免费体验卡密与长沙麻将内测包，亦欢迎专属棋牌 AI 算法研习、私有部署及商业合作沟通。
+            加入 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Telegram 交流群</a> 领取跑得快免费体验卡密与长沙麻将内测包；专属棋牌 AI 定制、私有部署及商业合作请联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>。
           </p>
         </div>
         <div class="contact-banner-actions">
-          <a class="tg-cta-btn-ghost" href="#/download">下载客户端</a>
-          <a class="tg-cta-btn" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">
-            加入 TG ${CONFIG.telegramHandle} ↗
+          <a class="tg-cta-btn-ghost" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
+          <a class="tg-cta-btn" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
+            加入 TG 交流群 ↗
           </a>
         </div>
       </section>

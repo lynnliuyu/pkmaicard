@@ -3,6 +3,7 @@ export const CONFIG = {
   siteTitle: "pkmaicard · AI棋牌研习社",
   siteTag: "AI棋牌研习社",
   apiBaseUrl: "https://api.pkmaicard.top",
+  telegramGroupUrl: "https://t.me/+KNSvbGetYqNiYmVl",
   telegramHandle: "@pkmaicard",
   telegramUrl: "https://t.me/pkmaicard",
   githubUrl: "https://github.com/lynnliuyu/pkmaicard",

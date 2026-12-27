@@ -297,7 +297,7 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
                   <div class="settlement-promo-links">
                     <a href="#/download">下载客户端</a>
                     <span aria-hidden="true">·</span>
-                    <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG ${CONFIG.telegramHandle} ↗</a>
+                    <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 交流群 ↗</a>
                   </div>
                 </div>
               </div>
@@ -366,7 +366,7 @@ export function mountPaodekuai(container, { showToast, initialTier = null, onMod
               <span>桌面端 · 3人/麻将：</span>
               <a href="#/download">下载客户端</a>
               <span aria-hidden="true">·</span>
-              <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">TG ${CONFIG.telegramHandle} ↗</a>
+              <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">加入 TG 群 ↗</a>
             </div>
           </div>
         </aside>

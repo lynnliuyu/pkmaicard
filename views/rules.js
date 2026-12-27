@@ -137,8 +137,8 @@ export function mountRules(container, initialSlug = "paodekuai") {
             ${
               is3p
                 ? `<a class="card-btn card-btn-primary" href="#/download">下载桌面端体验</a>
-                   <a class="card-btn card-btn-outline" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领卡密 ↗</a>`
-                : `<a class="card-btn card-btn-blue" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领内测包 ↗</a>
+                   <a class="card-btn card-btn-outline" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">进 TG 交流群领卡密 ↗</a>`
+                : `<a class="card-btn card-btn-blue" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">进 TG 交流群领内测包 ↗</a>
                    <a class="card-btn card-btn-outline" href="#/download">查看桌面端介绍</a>`
             }
           </div>
@@ -193,15 +193,15 @@ export function mountRules(container, initialSlug = "paodekuai") {
 
         <section class="contact-banner">
           <div>
-            <h3>官方社群与私人开发合作 · TG ${CONFIG.telegramHandle}</h3>
+            <h3>官方交流群与私人开发合作</h3>
             <p>
-              进群领取免费体验卡密与长沙麻将内测包，亦欢迎棋牌 AI 博弈算法定制、技术交流与商业合作。
+              进 <a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">TG 交流群</a> 领取免费体验卡密与长沙麻将内测包；棋牌 AI 博弈算法定制与商业合作请联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">${CONFIG.telegramHandle}</a>。
             </p>
           </div>
           <div class="contact-banner-actions">
-            <a class="tg-cta-btn-ghost" href="#/download">客户端下载</a>
-            <a class="tg-cta-btn" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">
-              加入 TG ${CONFIG.telegramHandle} ↗
+            <a class="tg-cta-btn-ghost" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">商务联系 ${CONFIG.telegramHandle} ↗</a>
+            <a class="tg-cta-btn" href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">
+              加入 TG 交流群 ↗
             </a>
           </div>
         </section>
