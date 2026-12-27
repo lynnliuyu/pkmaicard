@@ -102,4 +102,19 @@ export const api = {
   pdk3pNextRound(sessionId) {
     return request("POST", "/public/pdk3p/next_round", { session_id: sessionId });
   },
+  csmjNew(preset = "jj_match_default") {
+    return request("POST", "/public/csmj/new", { preset });
+  },
+  csmjState(sessionId) {
+    return request("GET", `/public/csmj/state/${encodeURIComponent(sessionId)}`, undefined, 10000);
+  },
+  csmjAction(sessionId, action) {
+    return request("POST", "/public/csmj/action", {
+      session_id: sessionId,
+      action: Number(action),
+    });
+  },
+  csmjNextRound(sessionId) {
+    return request("POST", "/public/csmj/next_round", { session_id: sessionId });
+  },
 };

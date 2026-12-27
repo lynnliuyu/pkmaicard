@@ -71,14 +71,14 @@ export function mountHub(container) {
         </div>
       </article>
 
-      <div class="section-label">桌面端已实装 / 内测中 · 网页在线挑战即将开放</div>
+      <div class="section-label">更多在线可挑战玩法 · 网页即开即战 &amp; 桌面端同步支持</div>
       <div class="desktop-ready-grid">
         ${desktopReady
           .map((g) => {
             const is3p = g.slug === "paodekuai-3p";
             return `
             <article class="project-card project-card-featured">
-              <a class="project-media project-media-shot" href="${g.route}" title="查看 ${g.title} 网页挑战筹备详情">
+              <a class="project-media project-media-shot" href="${g.route}" title="立即在线挑战 ${g.title}">
                 <img
                   class="project-art is-shot"
                   src="./${g.art}"
@@ -91,7 +91,7 @@ export function mountHub(container) {
               <div class="project-body">
                 <div class="project-card-top">
                   <span class="project-code">${g.projectCode} · ${g.dexId} · ${g.engineName}</span>
-                  <span class="status-pill ${is3p ? "live" : "beta"}">${g.shortStatusLabel}</span>
+                  <span class="status-pill live">${g.shortStatusLabel}</span>
                 </div>
                 <h3>${g.title}</h3>
                 <p class="project-sub" style="color:${g.accent};">${g.displayName} · ${g.webStatusLabel}</p>
@@ -99,15 +99,15 @@ export function mountHub(container) {
                 <div class="project-card-actions">
                   ${
                     is3p
-                      ? `<a class="card-btn card-btn-primary" href="#/download">下载桌面端体验</a>
-                         <a class="card-btn card-btn-outline" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 催更/领卡密 ↗</a>`
-                      : `<a class="card-btn card-btn-blue" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领内测包 ↗</a>
-                         <a class="card-btn card-btn-outline" href="#/download">查看桌面端介绍</a>`
+                      ? `<a class="card-btn card-btn-primary" href="${g.route}">立即在线挑战 →</a>
+                         <a class="card-btn card-btn-outline" href="#/download">下载桌面端体验</a>`
+                      : `<a class="card-btn card-btn-blue" href="${g.route}">立即在线挑战 →</a>
+                         <a class="card-btn card-btn-outline" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 领内测包 ↗</a>`
                   }
                 </div>
                 <div class="project-foot">
                   <span>${g.formatTag} · ${g.subtitle}</span>
-                  <a href="${g.route}" style="color:${g.accent};font-weight:650;">网页预告 ›</a>
+                  <a href="${g.route}" style="color:${g.accent};font-weight:650;">进入挑战 ›</a>
                 </div>
               </div>
             </article>

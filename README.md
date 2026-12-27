@@ -55,8 +55,8 @@
 | 项目 | 进化系编号 | 核心博弈引擎 | 网页在线挑战 | 桌面端获取方式 |
 |---|---|---|---|---|
 | **2人跑得快（16 张）** | `#001 妙蛙种子` / `#003 妙蛙花` | `PDK2P-Zero v3-Cal` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/paodekuai) | [GitHub Releases (`v1.1.13`)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13) / [国内高速镜像](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe) |
-| **3人跑得快（48 张零盲）** | `#002 妙蛙草（Ivysaur）` | `PDK3P-Zero v2` | 即将开放 · [预告入口](https://pkmaicard.top/#/play/paodekuai-3p) | **已实装于 `PKM-AI-PDK v1.1.13`** · [前往下载](https://pkmaicard.top/#/download) |
-| **长沙麻将（108 张）** | `#009 水箭龟（Blastoise）` | `CSMJ-Zero v2` | 即将开放 · [预告入口](https://pkmaicard.top/#/play/changsha-mahjong) | **内测中** · [加入 TG `@pkmaicard` 领取内测安装包与体验卡密](https://t.me/pkmaicard) |
+| **3人跑得快（48 张零盲）** | `#002 妙蛙草（Ivysaur）` | `PDK3P-Zero v2` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/paodekuai-3p) | **已实装于 `PKM-AI-PDK v1.1.13`** · [前往下载](https://pkmaicard.top/#/download) |
+| **长沙麻将（108 张）** | `#009 水箭龟（Blastoise）` | `CSMJ-Zero v2` | **已上线** · [立即挑战](https://pkmaicard.top/#/play/changsha-mahjong) | **内测中** · [加入 TG `@pkmaicard` 领取内测安装包与体验卡密](https://t.me/pkmaicard) |
 | **斗地主 / 德州扑克 / 象棋** | `#006` / `#094` / `#448` | 规划研发中 | 筹备中 · [查看图鉴](https://pkmaicard.top/#/dex) | 持续演进中 |
 
 ---
@@ -89,8 +89,8 @@
 **pkmaicard** is an imperfect-information game AI research showcase, minimalist web human-vs-AI arena ([pkmaicard.top](https://pkmaicard.top/)), and local desktop replay-analysis suite built for card and mahjong strategy study:
 
 - **2-Player Paodekuai (`PDK2P-Zero v3-Cal`)**: Live in-browser 18-round arena with 0 ms local move validation, cumulative score sparkline, step-by-step replay, and calibrated endgame policy.
-- **3-Player Paodekuai (`PDK3P-Zero v2`)**: Zero-blind 48-card tracking & multi-player Nash-style strategy engine, shipped inside **PKM-AI-PDK `v1.1.13`** (Windows x64, `11.1 MB` INT8 millisecond local inference). Web arena coming soon.
-- **Changsha Mahjong (`CSMJ-Zero v2`)**: Pure zero-prior RL engine supporting 258-pair validation, opening hands (*Qishou Hu*), *Haidi Lao*, *Zhaniao* EV, and discard-danger analysis. Currently in closed desktop beta via Telegram.
+- **3-Player Paodekuai (`PDK3P-Zero v2`)**: Live in-browser 3-player arena with zero-blind 48-card tracking & multi-player Nash-style strategy engine, also shipped inside **PKM-AI-PDK `v1.1.13`** (Windows x64, `11.1 MB` INT8 millisecond local inference).
+- **Changsha Mahjong (`CSMJ-Zero v2`)**: Live in-browser 4-player arena powered by pure-Rust `csmj_rs` and zero-prior RL (`CSMJ-Zero v2`), supporting 258-pair validation, opening hands (*Qishou Hu*), *Haidi Lao*, *Zhaniao* EV, and discard-danger analysis. Desktop client in closed beta via Telegram.
 - **Download & Community**: Grab the Windows x64 client from [GitHub Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13) or join [**Telegram `@pkmaicard`**](https://t.me/pkmaicard) for free trial keys, Changsha Mahjong beta builds, and custom game-AI collaboration.
 
 ---

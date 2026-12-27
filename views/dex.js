@@ -96,15 +96,19 @@ export function mountDex(container) {
         </p>
       </section>
 
-      <div class="section-label section-label-first">在线可挑战 · PKM-AI-PDK 2人跑得快（妙蛙进化系）</div>
+      <div class="section-label section-label-first">在线可挑战 · 全线网页挑战已开放（妙蛙系 / 水箭龟）</div>
       <div class="dex-grid dex-grid-live">
         ${liveEntries.map(renderDexCard).join("")}
       </div>
 
-      <div class="section-label">桌面端已实装 / 内测中 · 网页挑战即将开放</div>
+      ${
+        desktopEntries.length
+          ? `<div class="section-label">桌面端已实装 / 内测中 · 网页挑战即将开放</div>
       <div class="dex-grid dex-grid-live">
         ${desktopEntries.map(renderDexCard).join("")}
-      </div>
+      </div>`
+          : ""
+      }
 
       <div class="section-label">规划中 · 更多玩法进化系</div>
       <div class="dex-grid dex-grid-upcoming">
