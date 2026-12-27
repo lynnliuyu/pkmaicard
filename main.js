@@ -70,7 +70,7 @@ function mountReservedPlay(container, game) {
           <div class="reserved-actions">
             ${
               is3p
-                ? `<a class="dl-btn dl-btn-primary" href="#/download">前往下载桌面端（v1.1.11）</a>
+                ? `<a class="dl-btn dl-btn-primary" href="#/download">前往下载桌面端（v1.1.13）</a>
                    <a class="dl-btn dl-btn-secondary" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">进 TG ${CONFIG.telegramHandle} 催更 / 领体验卡密 ↗</a>`
                 : `<a class="dl-btn dl-btn-csmj" href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">加入 TG ${CONFIG.telegramHandle} 领取长沙麻将内测包 ↗</a>
                    <a class="dl-btn dl-btn-secondary" href="#/download">查看桌面端详情</a>`

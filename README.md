@@ -76,7 +76,7 @@
 2. **下载桌面复盘工具**：前往 [**客户端下载页**](https://pkmaicard.top/#/download) 或 [**GitHub Releases (`pdk-v1.1.13`)**](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13) 获取 `PKM-AI-PDK-Setup-1.1.13.exe`（Windows x64）：
    - GitHub 直链：`PKM-AI-PDK-Setup-1.1.13.exe`（见 [Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.13)）
    - 国内高速镜像：[PKM-AI-PDK-Setup-latest.exe](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe)
-   - SHA-256：`a0bda92422318e236d86ddfd85c73d2703d1d517489e56b5e0d7eefc1cf291a9`
+   - SHA-256：`94261d93addfec02143839ecc09c9237b3487ed81a77968ef7fae93fd00a6d8b`
 3. **加入 Telegram 社区 [`@pkmaicard`](https://t.me/pkmaicard)**：
    - 免费领取 **桌面端体验卡密**
    - 获取 **长沙麻将 `PKM-AI-CSMJ` 内测安装包** 与抢先公测资格
