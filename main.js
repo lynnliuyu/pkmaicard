@@ -23,6 +23,10 @@ const ICON_TG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentCo
   <path d="M21.93 4.66c.29-1.18-.44-1.65-1.22-1.36L2.95 10.14c-1.21.48-1.19 1.16-.21 1.47l4.55 1.42 10.55-6.65c.5-.33.95-.15.58.18l-8.54 7.72-.33 4.8c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.89.49 1.52.24 1.74-.82l2.57-13.43Z"/>
 </svg>`;
 
+const ICON_QQ = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+  <path d="M12 2c-3.87 0-6.6 2.86-6.6 6.84 0 1.24.22 2.4.55 3.36-.98 1.21-1.7 2.85-1.7 4.25 0 .77.27 1.32.78 1.32.49 0 1.01-.47 1.46-1.12.23.68.58 1.28 1.03 1.74-.79.31-1.35.75-1.35 1.32 0 .93 1.25 1.29 2.72 1.29 1.25 0 2.38-.22 3.11-.57.73.35 1.86.57 3.11.57 1.47 0 2.72-.36 2.72-1.29 0-.57-.56-1.01-1.35-1.32.45-.46.8-1.06 1.03-1.74.45.65.97 1.12 1.46 1.12.51 0 .78-.55.78-1.32 0-1.4-.72-3.04-1.7-4.25.33-.96.55-2.12.55-3.36C18.6 4.86 15.87 2 12 2Zm0 17.3c-2.34 0-4.24-1.66-4.24-4.08 0-.47.08-.91.21-1.33.95.67 2.39 1.08 4.03 1.08s3.08-.41 4.03-1.08c.13.42.21.86.21 1.33 0 2.42-1.9 4.08-4.24 4.08Z"/>
+</svg>`;
+
 const ICON_DOWNLOAD = `<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12"/>
 </svg>`;
@@ -44,6 +48,25 @@ function showToast(message, isError = false, duration = 2200) {
   el.className = isError ? "toast error" : "toast";
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add("hidden"), duration);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.left = "-9999px";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand("copy");
+  document.body.removeChild(textarea);
+  if (!ok) {
+    throw new Error("copy_failed");
+  }
 }
 
 function setPdkShot(mode) {
@@ -148,7 +171,7 @@ function renderPage() {
             <div class="hero-hook-row">
               <span class="hero-hook-badge">🧪 寻找测试员 · 免费送天数</span>
               <h2 class="hero-hook-title">
-                寻找测试员｜进 TG 交流群领取激活码，完成 3 轮测试后免费送天数
+                寻找测试员｜进 TG 交流群或 QQ 群 ${CONFIG.qqGroup} 领取激活码，完成 3 轮测试后免费送天数
               </h2>
               <p class="hero-hook-sub">
                 群内同步发放 <strong>微乐跑得快（2人 / 3人）测试激活码</strong> 与 <strong>JJ麻将 / 长沙麻将内测客户端</strong>，欢迎棋牌AI研究者与玩家加入体验反馈。
@@ -169,6 +192,15 @@ function renderPage() {
                 ${ICON_TG}
                 <span>加入 TG 交流群 ↗</span>
               </a>
+              <button
+                type="button"
+                class="btn btn-qq-glass"
+                data-copy-qq
+                aria-label="复制 QQ 群号 ${CONFIG.qqGroup}"
+              >
+                ${ICON_QQ}
+                <span class="tabular">复制 QQ 群：${CONFIG.qqGroup}</span>
+              </button>
               <a
                 class="btn btn-dark-ghost"
                 href="${CONFIG.githubUrl}"
@@ -377,18 +409,30 @@ function renderPage() {
               <code class="sha-code">${pdk.sha256}</code>
             </div>
 
-            <a
-              class="tg-mini-strip"
-              href="${CONFIG.telegramGroupUrl}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <div class="tg-mini-strip">
               <div class="tg-mini-text">
-                <strong>🧪 寻找测试员：进 TG 群领微乐跑得快激活码</strong>
-                <span>领 2人/3人测试激活码，完成 3 轮测试免费送天数</span>
+                <strong>🧪 寻找测试员：进 TG 交流群或 QQ 群 ${CONFIG.qqGroup} 领激活码</strong>
+                <span>免费领 2人/3人测试激活码与内测客户端，完成 3 轮测试免费送天数</span>
               </div>
-              <span class="tg-mini-cta">进 TG 群领测试激活码 ↗</span>
-            </a>
+              <div class="tg-mini-actions">
+                <a
+                  class="tg-mini-btn is-tg"
+                  href="${CONFIG.telegramGroupUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  TG 交流群 ↗
+                </a>
+                <button
+                  type="button"
+                  class="tg-mini-btn is-qq tabular"
+                  data-copy-qq
+                  aria-label="复制 QQ 群号 ${CONFIG.qqGroup}"
+                >
+                  复制 QQ 群：${CONFIG.qqGroup}
+                </button>
+              </div>
+            </div>
           </div>
         </article>
       </section>
@@ -448,7 +492,7 @@ function renderPage() {
               </div>
               <div class="shot-meta-item">
                 <span>获取方式</span>
-                <strong>TG 群领内测包</strong>
+                <strong>TG / QQ 群领包</strong>
               </div>
             </div>
           </div>
@@ -501,17 +545,28 @@ function renderPage() {
             </ul>
 
             <div class="csmj-cta-box">
-              <a
-                class="btn btn-slate"
-                href="${CONFIG.telegramGroupUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ${ICON_TG}
-                <span>加入 TG 交流群领取 JJ麻将/长沙麻将内测客户端与激活码 ↗</span>
-              </a>
+              <div class="csmj-cta-actions">
+                <a
+                  class="btn btn-slate"
+                  href="${CONFIG.telegramGroupUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ${ICON_TG}
+                  <span>加入 TG 交流群 ↗</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-qq-slate tabular"
+                  data-copy-qq
+                  aria-label="复制 QQ 群号 ${CONFIG.qqGroup}"
+                >
+                  ${ICON_QQ}
+                  <span>复制 QQ 群：${CONFIG.qqGroup}</span>
+                </button>
+              </div>
               <p class="csmj-cta-note">
-                内测阶段暂不提供公开裸包下载；加入 TG 交流群即可直接领取内测安装包与测试激活码，完成 3 轮测试后免费赠送使用天数。
+                内测阶段暂不提供公开裸包下载；加入 <strong>TG 交流群</strong> 或 <strong>QQ 群 ${CONFIG.qqGroup}</strong>（点击即可一键复制）即可免费领激活码与 JJ麻将 / 长沙麻将内测客户端，完成 3 轮测试后免费赠送使用天数。
               </p>
             </div>
           </div>
@@ -538,8 +593,8 @@ function renderPage() {
               </div>
               <div class="step-card">
                 <span class="step-num">STEP 02</span>
-                <h3>进 TG 交流群领免费测试激活码</h3>
-                <p>加入 Telegram 官方测试交流群，登记领取微乐跑得快或 JJ麻将 / 长沙麻将专属测试激活码，群内同步最新版本动态。</p>
+                <h3>进 TG 交流群或 QQ 群领测试激活码</h3>
+                <p>加入 Telegram 交流群或 <strong>QQ 群 ${CONFIG.qqGroup}</strong>（点击下方一键复制），免费领取微乐跑得快或 JJ麻将 / 长沙麻将专属测试激活码与内测客户端。</p>
               </div>
               <div class="step-card">
                 <span class="step-num">STEP 03</span>
@@ -558,6 +613,15 @@ function renderPage() {
                 ${ICON_TG}
                 <span>加入 TG 交流群 ↗</span>
               </a>
+              <button
+                type="button"
+                class="btn btn-qq-glass tabular"
+                data-copy-qq
+                aria-label="复制 QQ 群号 ${CONFIG.qqGroup}"
+              >
+                ${ICON_QQ}
+                <span>复制 QQ 群：${CONFIG.qqGroup}</span>
+              </button>
               <a
                 class="btn btn-dark-ghost"
                 href="${CONFIG.githubUrl}"
@@ -643,7 +707,7 @@ function renderPage() {
       <div class="footer-inner">
         <div class="disclaimer-card">
           <strong>免责声明：</strong>
-          仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的微乐跑得快、JJ麻将等名称归原权利人所有，如有侵权请进<a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">交流群</a>或联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">${CONFIG.telegramHandle}</a>，核实后第一时间删除处理。
+          仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的微乐跑得快、JJ麻将等名称归原权利人所有，如有侵权请进<a href="${CONFIG.telegramGroupUrl}" target="_blank" rel="noopener noreferrer">TG 交流群</a>、<button type="button" class="inline-copy-btn tabular" data-copy-qq>QQ 群 ${CONFIG.qqGroup}</button> 或联系 <a href="${CONFIG.telegramUrl}" target="_blank" rel="noopener noreferrer">${CONFIG.telegramHandle}</a>，核实后第一时间删除处理。
         </div>
 
         <div class="footer-bar">
@@ -662,6 +726,10 @@ function renderPage() {
               ${ICON_TG}
               <span>加入 TG 交流群 ↗</span>
             </a>
+            <button type="button" class="footer-qq-btn tabular" data-copy-qq aria-label="复制 QQ 群号 ${CONFIG.qqGroup}">
+              ${ICON_QQ}
+              <span>QQ 群：${CONFIG.qqGroup}（点击复制）</span>
+            </button>
           </div>
         </div>
       </div>
@@ -685,7 +753,7 @@ function bindInteractions() {
   if (copyBtn) {
     copyBtn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(CONFIG.releases.pdk.sha256);
+        await copyText(CONFIG.releases.pdk.sha256);
         copyBtn.textContent = "已复制 ✓";
         showToast("已复制 SHA-256 校验值");
         setTimeout(() => {
@@ -696,6 +764,18 @@ function bindInteractions() {
       }
     });
   }
+
+  // Copy QQ Group
+  document.querySelectorAll("[data-copy-qq]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      try {
+        await copyText(CONFIG.qqGroup);
+        showToast(`已复制 QQ 群号 ${CONFIG.qqGroup}`);
+      } catch {
+        showToast(`请手动复制 QQ 群号 ${CONFIG.qqGroup}`, true);
+      }
+    });
+  });
 
   // Lightbox zoom preview for showcase screenshots
   const lightbox = document.getElementById("lightbox");

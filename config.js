@@ -3,6 +3,7 @@ export const CONFIG = {
   siteTag: "棋牌AI",
   siteTitle: "pkmaicard · 棋牌AI桌面客户端",
   telegramGroupUrl: "https://t.me/+KNSvbGetYqNiYmVl",
+  qqGroup: "1132562007",
   telegramHandle: "@pkmaicard",
   telegramUrl: "https://t.me/pkmaicard",
   githubUrl: "https://github.com/lynnliuyu/pkmaicard",
@@ -24,5 +25,5 @@ export const CONFIG = {
     },
   },
   disclaimer:
-    "仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的微乐跑得快、JJ麻将等名称归原权利人所有，如有侵权请进交流群或联系 @pkmaicard，核实后第一时间删除处理。",
+    "仅供棋牌 AI 博弈算法技术学习与研究使用，纯屏幕视觉识别不修改内存，严禁用于任何非法或违规用途；文中涉及的微乐跑得快、JJ麻将等名称归原权利人所有，如有侵权请进 TG 交流群、QQ 群 1132562007 或联系 @pkmaicard，核实后第一时间删除处理。",
 };

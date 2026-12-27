@@ -365,6 +365,29 @@
   border-color: rgba(110, 231, 183, 0.68);
 }
 
+.btn-qq-glass {
+  background: rgba(243, 222, 158, 0.14);
+  border-color: rgba(243, 222, 158, 0.42);
+  color: #fbf0cd;
+}
+
+.btn-qq-glass:hover {
+  background: rgba(243, 222, 158, 0.24);
+  border-color: rgba(243, 222, 158, 0.66);
+}
+
+.btn-qq-slate {
+  background: var(--surface);
+  border-color: rgba(22, 79, 109, 0.26);
+  color: var(--slate);
+  box-shadow: 0 4px 12px rgba(22, 79, 109, 0.08);
+}
+
+.btn-qq-slate:hover {
+  background: var(--slate-soft);
+  border-color: rgba(22, 79, 109, 0.44);
+}
+
 .btn-dark-ghost {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.22);
@@ -909,22 +932,22 @@
   user-select: all;
 }
 
-/* Inline TG activation strip inside PDK card */
+/* Inline TG & QQ activation strip inside PDK card */
 .tg-mini-strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 13px 16px;
   border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(22, 64, 52, 0.065), rgba(31, 157, 114, 0.085));
+  background: linear-gradient(135deg, rgba(22, 64, 52, 0.06), rgba(31, 157, 114, 0.08));
   border: 1px solid rgba(22, 64, 52, 0.16);
-  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
-.tg-mini-strip:hover {
-  border-color: rgba(22, 64, 52, 0.34);
-  background: linear-gradient(135deg, rgba(22, 64, 52, 0.1), rgba(31, 157, 114, 0.13));
+.tg-mini-text {
+  min-width: 0;
+  flex: 1 1 220px;
 }
 
 .tg-mini-text strong {
@@ -940,12 +963,50 @@
   color: var(--muted);
 }
 
-.tg-mini-cta {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--emerald-hi);
-  white-space: nowrap;
+.tg-mini-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   flex-shrink: 0;
+}
+
+.tg-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.14s ease;
+}
+
+.tg-mini-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tg-mini-btn.is-tg {
+  background: var(--emerald-hi);
+  border: 1px solid var(--emerald-hi);
+  color: var(--emerald-ink);
+}
+
+.tg-mini-btn.is-tg:hover {
+  filter: brightness(1.08);
+}
+
+.tg-mini-btn.is-qq {
+  background: var(--surface);
+  border: 1px solid rgba(22, 64, 52, 0.24);
+  color: var(--emerald-mid);
+}
+
+.tg-mini-btn.is-qq:hover {
+  border-color: var(--emerald-hi);
+  background: var(--surface-tint);
 }
 
 /* CSMJ Beta CTA box */
@@ -956,13 +1017,15 @@
   padding-top: 4px;
 }
 
-.csmj-cta-box .btn-slate {
-  width: 100%;
-  height: 48px;
-  white-space: normal;
-  text-align: center;
-  line-height: 1.3;
-  padding: 8px 18px;
+.csmj-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.csmj-cta-actions .btn {
+  flex: 1 1 200px;
+  height: 46px;
 }
 
 .csmj-cta-note {
@@ -970,6 +1033,11 @@
   font-size: 12.5px;
   color: var(--muted);
   line-height: 1.55;
+}
+
+.csmj-cta-note strong {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 /* ─────────────────────────── Tester Recruitment 3-Step Card ─────────────────────────── */
@@ -1172,11 +1240,20 @@
   font-weight: 680;
 }
 
-.disclaimer-card a {
+.disclaimer-card a,
+.inline-copy-btn {
   color: var(--emerald-hi);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+
+.inline-copy-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .footer-bar {
@@ -1204,7 +1281,8 @@
   gap: 18px;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-qq-btn {
   font-weight: 600;
   color: var(--ink-soft);
   display: inline-flex;
@@ -1213,7 +1291,15 @@
   transition: color 0.14s ease;
 }
 
-.footer-links a:hover {
+.footer-qq-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+}
+
+.footer-links a:hover,
+.footer-qq-btn:hover {
   color: var(--emerald-hi);
 }
 
@@ -1440,7 +1526,24 @@
   .tg-mini-strip {
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .tg-mini-actions {
+    width: 100%;
+  }
+
+  .tg-mini-btn {
+    flex: 1 1 auto;
+  }
+
+  .csmj-cta-actions {
+    flex-direction: column;
+  }
+
+  .csmj-cta-actions .btn {
+    flex: 1 1 auto;
+    width: 100%;
   }
 
   .testers-card {
