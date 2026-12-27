@@ -94,7 +94,7 @@ export const GAMES = [
     formatTag: "3 人 48 张",
     tags: ["PDK3P-Zero v2", "48 张零盲记牌", "报单防单", "潜炸预警"],
     summary:
-      "搭载 PDK3P-Zero v2 三人零先验强化学习引擎，48 张无底牌精确记牌与上/下家博弈推演，现已在 PKM-AI-PDK v1.1.11 桌面端实装，网页在线挑战即将开放。",
+      "搭载 PDK3P-Zero v2 三人零先验强化学习引擎，48 张无底牌精确记牌与上/下家博弈推演，现已在 PKM-AI-PDK v1.1.13 桌面端实装，网页在线挑战即将开放。",
     dexSummary:
       "妙蛙进化系三人专精模型，聚焦三方牌权流转、上家顶牌防单与多候选策略置信度分析。",
     route: "#/play/paodekuai-3p",
