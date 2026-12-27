@@ -9,17 +9,17 @@ export const CONFIG = {
   defaultGame: "paodekuai",
   releases: {
     pdk: {
-      version: "v1.1.11",
-      tag: "pdk-v1.1.11",
-      filename: "PKM-AI-PDK-Setup-1.1.11.exe",
+      version: "v1.1.12",
+      tag: "pdk-v1.1.12",
+      filename: "PKM-AI-PDK-Setup-1.1.12.exe",
       githubUrl:
-        "https://github.com/lynnliuyu/pkmaicard/releases/download/pdk-v1.1.11/PKM-AI-PDK-Setup-1.1.11.exe",
+        "https://github.com/lynnliuyu/pkmaicard/releases/download/pdk-v1.1.12/PKM-AI-PDK-Setup-1.1.12.exe",
       mirrorUrl:
         "https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe",
       releasePageUrl:
-        "https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.11",
+        "https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.12",
       sha256:
-        "a0bda92422318e236d86ddfd85c73d2703d1d517489e56b5e0d7eefc1cf291a9",
+        "7168b890478f570a65b0c98db7ae02316646c68a003c7962fb048cb9ac4d06d2",
       platform: "Windows 10 / 11 (x64)",
     },
   },
