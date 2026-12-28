@@ -10,17 +10,17 @@ export const CONFIG = {
   githubReleasesUrl: "https://github.com/lynnliuyu/pkmaicard/releases",
   releases: {
     pdk: {
-      version: "v1.1.14",
-      tag: "pdk-v1.1.14",
-      filename: "PKM-AI-PDK-Setup-1.1.14.exe",
+      version: "v1.1.15",
+      tag: "pdk-v1.1.15",
+      filename: "PKM-AI-PDK-Setup-1.1.15.exe",
       githubUrl:
-        "https://github.com/lynnliuyu/pkmaicard/releases/download/pdk-v1.1.14/PKM-AI-PDK-Setup-1.1.14.exe",
+        "https://github.com/lynnliuyu/pkmaicard/releases/download/pdk-v1.1.15/PKM-AI-PDK-Setup-1.1.15.exe",
       mirrorUrl:
         "https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe",
       releasePageUrl:
-        "https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.14",
+        "https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.15",
       sha256:
-        "f863cf06d8e0871622ae8b737f4192526a83473c9abeb7c0defb505c23b67e9c",
+        "facd8b1339e351e099c3e273d43b560a232edad8534e89036fbdfcf9d3a007b5",
       platform: "Windows 10 / 11 (x64)",
     },
   },

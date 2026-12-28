@@ -9,12 +9,12 @@
 *Lightweight Card & Mahjong AI Desktop Clients — Weile Paodekuai (2P / 3P) & JJ Mahjong (Changsha Mahjong)*
 
 [![官网介绍页](https://img.shields.io/badge/官网介绍与下载-pkmaicard.top-164034?style=flat-square)](https://pkmaicard.top/)
-[![客户端下载](https://img.shields.io/badge/PKM--AI--PDK-Releases_v1.1.14-0f7653?style=flat-square&logo=github)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.14)
+[![客户端下载](https://img.shields.io/badge/PKM--AI--PDK-Releases_v1.1.15-0f7653?style=flat-square&logo=github)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.15)
 [![TG 交流群](https://img.shields.io/badge/TG_交流群-领激活码与内测包-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/+KNSvbGetYqNiYmVl)
 [![QQ 交流群](https://img.shields.io/badge/QQ_交流群-1132562007-12B7F5?style=flat-square)](https://pkmaicard.top/#testers)
 [![License](https://img.shields.io/badge/Site_License-MIT-66736e?style=flat-square)](./LICENSE)
 
-[官网介绍页](https://pkmaicard.top/) · [微乐跑得快客户端下载 (v1.1.14)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.14) · [国内高速镜像](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe) · [加入 TG 交流群](https://t.me/+KNSvbGetYqNiYmVl) · **QQ 群：`1132562007`**
+[官网介绍页](https://pkmaicard.top/) · [微乐跑得快客户端下载 (v1.1.15)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.15) · [国内高速镜像](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe) · [加入 TG 交流群](https://t.me/+KNSvbGetYqNiYmVl) · **QQ 群：`1132562007`**
 
 </div>
 
@@ -25,7 +25,7 @@
 
 ## 桌面客户端界面实拍 · Visual Showcase
 
-### 1. `PKM-AI-PDK`（微乐跑得快 AI · 支持 2人 & 3人 · 最新版 `v1.1.14`）
+### 1. `PKM-AI-PDK`（微乐跑得快 AI · 支持 2人 & 3人 · 最新版 `v1.1.15`）
 
 <table>
   <tr>
@@ -45,7 +45,7 @@
 - **核心能力**：双旗舰零先验引擎（2人 `PDK2P-Zero v3-Cal` + 3人 `PDK3P-Zero v2`）、新一代 `v6` 视觉识别、48 张精确记牌矩阵、5 档动态拟人思考节奏。
 - **支持平台**：Windows 10 / 11 (x64)
 - **下载地址**：
-  - GitHub Releases（`v1.1.14`）：[`PKM-AI-PDK-Setup-1.1.14.exe`](https://github.com/lynnliuyu/pkmaicard/releases/download/pdk-v1.1.14/PKM-AI-PDK-Setup-1.1.14.exe)（[Release Notes](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.14)）
+  - GitHub Releases（`v1.1.15`）：[`PKM-AI-PDK-Setup-1.1.15.exe`](https://github.com/lynnliuyu/pkmaicard/releases/download/pdk-v1.1.15/PKM-AI-PDK-Setup-1.1.15.exe)（[Release Notes](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.15)）
   - 国内高速镜像：[`PKM-AI-PDK-Setup-latest.exe`](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe)
   - SHA-256：`f863cf06d8e0871622ae8b737f4192526a83473c9abeb7c0defb505c23b67e9c`
 
@@ -77,7 +77,7 @@
 
 ## 招募测试员 · 3 步快速参与
 
-1. **下载客户端（或进群领麻将内测包）**：前往 [官网介绍页](https://pkmaicard.top/) 或 [GitHub Releases (`v1.1.14`)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.14) 下载微乐跑得快桌面端；JJ麻将 / 长沙麻将内测包请在群内领取。
+1. **下载客户端（或进群领麻将内测包）**：前往 [官网介绍页](https://pkmaicard.top/) 或 [GitHub Releases (`v1.1.15`)](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.15) 下载微乐跑得快桌面端；JJ麻将 / 长沙麻将内测包请在群内领取。
 2. **进群领免费测试激活码**：加入 [**TG 交流群**](https://t.me/+KNSvbGetYqNiYmVl) 或 **QQ 交流群 `1132562007`**，领取微乐跑得快（2人/3人）或长沙麻将专属测试激活码。
 3. **完成 3 轮测试并反馈，免费赠送使用天数**：体验牌局并提交简短反馈，完成 3 轮测试后免费赠送使用天数。
 
@@ -88,7 +88,7 @@
 **pkmaicard** provides lightweight Windows x64 AI desktop clients for **Weile Paodekuai (2P / 3P)** and **JJ Mahjong (Changsha Mahjong)**, powered by zero-prior self-play neural engines (`11.1 MB` INT8, `3–28 ms` CPU inference) and pure screen vision without any memory modification.
 
 - **Official Website**: [https://pkmaicard.top/](https://pkmaicard.top/)
-- **PKM-AI-PDK (`v1.1.14`)**: [GitHub Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.14) · [Direct Mirror](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe)
+- **PKM-AI-PDK (`v1.1.15`)**: [GitHub Releases](https://github.com/lynnliuyu/pkmaicard/releases/tag/pdk-v1.1.15) · [Direct Mirror](https://svc.pkmaicard.top/releases/PKM-AI-PDK-Setup-latest.exe)
 - **PKM-AI-CSMJ (Closed Beta) & Testers Wanted**: Join the [**Telegram Group**](https://t.me/+KNSvbGetYqNiYmVl) or **QQ Group `1132562007`** to claim test activation codes (complete 3 test rounds for free usage days) and get the Changsha Mahjong beta client.
 
 ---
